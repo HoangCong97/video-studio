@@ -4,7 +4,7 @@
  * for the cong-pro-max AI video pre-production pipeline.
  *
  * Usage:
- *   node assemble_handoff.mjs <project_dir> [--out <output_path>] [--status]
+ *   node assemble_handoff.mjs <project_dir> [--out <output_path>] [--status] [--init]
  */
 
 import fs from "node:fs";
@@ -25,26 +25,31 @@ const VALIDATORS = {
 
 const CONTRACT_SCHEMA_PATH = path.join(REPO_ROOT, "data-contract/video-handoff.schema.json");
 
+const STEP_DIRS = ["step-1", "step-2", "step-3", "step-4"];
+
 const CHECKPOINTS = [
-  { key: "script", file: "01_script.json", stage: "Stage 1 (Script)", skill: "video-script-writer" },
-  { key: "characters", file: "02_characters.json", stage: "Stage 2a (Characters)", skill: "video-character-designer" },
-  { key: "world", file: "02_locations_props.json", stage: "Stage 2b (Locations & Props)", skill: "video-location-prop-designer" },
-  { key: "shots", file: "03_shots.json", stage: "Stage 3 (Shots & Prompts)", skill: "video-shot-prompt-director" },
+  { key: "script", file: "step-1/01_script.json", stage: "Stage 1 (Script)", skill: "video-script-writer" },
+  { key: "characters", file: "step-2/02_characters.json", stage: "Stage 2a (Characters)", skill: "video-character-designer" },
+  { key: "world", file: "step-2/02_locations_props.json", stage: "Stage 2b (Locations & Props)", skill: "video-location-prop-designer" },
+  { key: "shots", file: "step-3/03_shots.json", stage: "Stage 3 (Shots & Prompts)", skill: "video-shot-prompt-director" },
 ];
 
 function usage() {
-  console.error("Cách dùng: node assemble_handoff.mjs <project_dir> [--out <output_path>] [--status]");
+  console.error("Cách dùng: node assemble_handoff.mjs <project_dir> [--out <output_path>] [--status] [--init]");
 }
 
 function parseArgs(argv) {
   let projectDir = null;
   let outPath = null;
   let statusOnly = false;
+  let initOnly = false;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === "--status") {
       statusOnly = true;
+    } else if (arg === "--init") {
+      initOnly = true;
     } else if (arg === "--out") {
       if (i + 1 >= argv.length) throw new Error("Thiếu đường dẫn sau --out");
       outPath = argv[++i];
@@ -55,14 +60,22 @@ function parseArgs(argv) {
     }
   }
 
-  return { projectDir, outPath, statusOnly };
+  return { projectDir, outPath, statusOnly, initOnly };
+}
+
+function initProjectDirs(projectDir) {
+  const absDir = path.resolve(process.cwd(), projectDir);
+  for (const stepDir of STEP_DIRS) {
+    fs.mkdirSync(path.join(absDir, stepDir), { recursive: true });
+  }
+  console.log(`[INIT] Đã tạo khung 4 bước trong ${absDir}: ${STEP_DIRS.join(", ")}`);
 }
 
 function printStatus(projectDir) {
   const absDir = path.resolve(process.cwd(), projectDir);
   if (!fs.existsSync(absDir)) {
     console.log(`[STATUS] Thư mục chưa tồn tại: ${absDir}`);
-    console.log("  - Bước tiếp theo: chạy Stage 1 (video-script-writer)");
+    console.log(`  - Bước tiếp theo: chạy --init rồi chạy Stage 1 (video-script-writer)`);
     return;
   }
 
@@ -75,15 +88,16 @@ function printStatus(projectDir) {
     if (!exists && !nextStage) nextStage = cp;
   }
 
-  const handoffFiles = fs
-    .readdirSync(absDir)
-    .filter((name) => name.endsWith(".handoff.json"));
+  const step4Dir = path.join(absDir, "step-4");
+  const handoffFiles = fs.existsSync(step4Dir)
+    ? fs.readdirSync(step4Dir).filter((name) => name.endsWith(".handoff.json"))
+    : [];
   if (handoffFiles.length > 0) {
     for (const hf of handoffFiles) {
-      console.log(`  - [DONE] Stage 4 (Handoff): ${hf}`);
+      console.log(`  - [DONE] Stage 4 (Handoff): step-4/${hf}`);
     }
   } else {
-    console.log("  - [MISSING] Stage 4 (Handoff): <project_id>.handoff.json");
+    console.log("  - [MISSING] Stage 4 (Handoff): step-4/<project_id>.handoff.json");
   }
 
   if (nextStage) {
@@ -131,6 +145,11 @@ function main() {
     process.exit(1);
   }
 
+  if (args.initOnly) {
+    initProjectDirs(args.projectDir);
+    process.exit(0);
+  }
+
   if (args.statusOnly) {
     printStatus(args.projectDir);
     process.exit(0);
@@ -161,25 +180,25 @@ function main() {
 
   // 2. Run all 4 stage validators in order
   runValidator(
-    "Stage 1 (01_script.json)",
+    "Stage 1 (step-1/01_script.json)",
     VALIDATORS.script,
     [paths.script],
-    "Stage 1 (video-script-writer -> 01_script.json)"
+    "Stage 1 (video-script-writer -> step-1/01_script.json)"
   );
   runValidator(
-    "Stage 2a (02_characters.json)",
+    "Stage 2a (step-2/02_characters.json)",
     VALIDATORS.characters,
     [paths.characters, "--script", paths.script],
-    "Stage 2a (video-character-designer -> 02_characters.json)"
+    "Stage 2a (video-character-designer -> step-2/02_characters.json)"
   );
   runValidator(
-    "Stage 2b (02_locations_props.json)",
+    "Stage 2b (step-2/02_locations_props.json)",
     VALIDATORS.world,
     [paths.world, "--script", paths.script],
-    "Stage 2b (video-location-prop-designer -> 02_locations_props.json)"
+    "Stage 2b (video-location-prop-designer -> step-2/02_locations_props.json)"
   );
   runValidator(
-    "Stage 3 (03_shots.json)",
+    "Stage 3 (step-3/03_shots.json)",
     VALIDATORS.shots,
     [
       paths.shots,
@@ -190,7 +209,7 @@ function main() {
       "--world",
       paths.world,
     ],
-    "Stage 3 (video-shot-prompt-director -> 03_shots.json)"
+    "Stage 3 (video-shot-prompt-director -> step-3/03_shots.json)"
   );
 
   // 3. Assemble final handoff JSON deterministically
@@ -202,7 +221,7 @@ function main() {
   const projectId = scriptDoc.project.id;
   const outputPath = args.outPath
     ? path.resolve(process.cwd(), args.outPath)
-    : path.join(absDir, `${projectId}.handoff.json`);
+    : path.join(absDir, "step-4", `${projectId}.handoff.json`);
 
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 

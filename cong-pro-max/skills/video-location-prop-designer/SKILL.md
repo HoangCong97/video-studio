@@ -23,8 +23,8 @@ Reads the Stage 1 script (`01_script.json`) and produces a **human-reviewable Wo
 ## Workflow
 
 ### 1. Load inputs
-- Read `cong-pro-max/outputs/<project_id>/01_script.json` (preferred). If Stage 1 was not run yet, accept a user-provided script/text and confirm `project_id`, `prompt_language` (default `"en"`), and `style_bible`.
-- Optionally read `01_script.md` for mood/atmosphere cues, `02_characters.json` to keep palette/lighting cohesive with locked characters, and `series-bible.json` if writing an episode of a recurring series.
+- Read `cong-pro-max/outputs/<project_id>/step-1/01_script.json` (preferred). If Stage 1 was not run yet, accept a user-provided script/text and confirm `project_id`, `prompt_language` (default `"en"`), and `style_bible`.
+- Optionally read `step-1/01_script.md` for mood/atmosphere cues, `step-2/02_characters.json` to keep palette/lighting cohesive with locked characters, and `cong-pro-max/series-bibles/<series_id>.bible.json` if writing an episode of a recurring series.
 - Read [location-prop-output-format.md](./references/location-prop-output-format.md) before authoring `02_locations_props.json`.
 
 ### 2. Audit every location and prop in the script
@@ -49,7 +49,7 @@ Reads the Stage 1 script (`01_script.json`) and produces a **human-reviewable Wo
 - **Boundary discipline**: Do **NOT** generate `characters` or shot-level `image_prompt` / `video_prompt` here.
 
 ### 5. Write Stage 2 location & prop outputs
-Save both files under `cong-pro-max/outputs/<project_id>/`:
+Save both files under `cong-pro-max/outputs/<project_id>/step-2/`:
 1. **`02_locations_props.md`** — Clean Vietnamese World & Props Bible for user review:
    - Summary tables for Locations (`id`, `name`, `time_of_day`, source) and Props (`id`, `name`, source).
    - Detailed cards per `loc_*` and `prop_*` with `visual_description`, `atmosphere` (for locations), and `reference_image_prompt.positive` / `negative`.
@@ -58,7 +58,7 @@ Save both files under `cong-pro-max/outputs/<project_id>/`:
 ### 6. Validate `02_locations_props.json`
 Run from workspace root (include `--script` whenever `01_script.json` exists):
 ```bash
-node cong-pro-max/skills/video-location-prop-designer/scripts/validate_locations_props.mjs cong-pro-max/outputs/<project_id>/02_locations_props.json --script cong-pro-max/outputs/<project_id>/01_script.json
+node cong-pro-max/skills/video-location-prop-designer/scripts/validate_locations_props.mjs cong-pro-max/outputs/<project_id>/step-2/02_locations_props.json --script cong-pro-max/outputs/<project_id>/step-1/01_script.json
 ```
 Fix all `[ERROR]` lines and review any `[WARN]` lines until the command exits with code `0` (`[PASS]`).
 

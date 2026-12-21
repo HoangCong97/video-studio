@@ -49,7 +49,7 @@ Never put `source_beat_id` or `continuity` at the top level of `shot`. Store the
 
 ## 3. Human-Readable Storyboard Layout (`03_shots.md`)
 
-Save at `cong-pro-max/outputs/<project_id>/03_shots.md` in clean Vietnamese (keeping English prompts verbatim for one-click copy-paste):
+Save at `cong-pro-max/outputs/<project_id>/step-3/03_shots.md` in clean Vietnamese (keeping English prompts verbatim for one-click copy-paste):
 1. **Header & Metadata Table**: `project_id`, `aspect_ratio`/`fps`, `prompt_language`, `target_duration_sec` vs total shot duration (% drift), scene/shot counts, average shot duration, `Style Bible` summary.
 2. **Master Shot List & Pacing Table**: `Shot ID | Scene | Beat nguồn | Thời lượng | Shot Size / Angle | Camera Move (Intensity) | Transition | Entities | Ref IDs | Lời (từ/s)`.
 3. **Scene-by-Scene Storyboard Cards**: Scene banner (`location_id`, `mood`, `summary`, axis/lighting notes) + one card per shot (`action_summary`, narration/dialogue with word rate, `image_prompt` positive/negative/composition, `video_prompt` motion/negative, `audio_cues`, `continuity`).

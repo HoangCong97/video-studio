@@ -26,7 +26,7 @@ Turns Stage 1 script beats (`01_script.json`) plus Stage 2 locked entities (`02_
 ## Workflow
 
 ### 1. Load locked Stage 1 & Stage 2 inputs
-- Read `cong-pro-max/outputs/<project_id>/01_script.json`, `02_characters.json`, and `02_locations_props.json` (plus optional `01_script.md` for pacing/emotional nuance).
+- Read `cong-pro-max/outputs/<project_id>/step-1/01_script.json`, `step-2/02_characters.json`, and `step-2/02_locations_props.json` (plus optional `step-1/01_script.md` for pacing/emotional nuance).
 - Read **both** [shot-prompt-craft.md](./references/shot-prompt-craft.md) and [shot-output-format.md](./references/shot-output-format.md) before authoring any shot.
 - **Hard gate**: If any `char_*`, `loc_*`, or `prop_*` needed by the script is missing from Stage 2 files, **stop** and instruct the user to lock it in Stage 2 first. Never invent new entity IDs in Stage 3.
 
@@ -64,14 +64,14 @@ Turns Stage 1 script beats (`01_script.json`) plus Stage 2 locked entities (`02_
 - Do **NOT** re-describe static outfits, walls, or colors (causes morphing). Do **NOT** paste raw Vietnamese dialogue text into `motion_prompt`. Cap `orbit` at ≤ 30°; reserve `dynamic` for `wide`/`medium_wide`. Pair `transition_in` (`fade_in`) and `transition_out` (`fade_out`) cleanly. Add anti-morphing temporal `video_prompt.negative`.
 
 ### 6. Write Stage 3 outputs
-Save both files under `cong-pro-max/outputs/<project_id>/`:
+Save both files under `cong-pro-max/outputs/<project_id>/step-3/`:
 1. **`03_shots.md`** — Vietnamese Director Storyboard following [shot-output-format.md](./references/shot-output-format.md) (Header & metadata table, Master Shot List & Pacing table, Scene-by-Scene shot cards, Pre-Assembly Audit footer).
 2. **`03_shots.json`** — Machine-readable JSON whose `scenes[]` and `scenes[].shots[]` conform verbatim to `#/$defs/scene` and `#/$defs/shot`.
 
 ### 7. Validate across all stages
 Run from workspace root:
 ```bash
-node cong-pro-max/skills/video-shot-prompt-director/scripts/validate_shots.mjs cong-pro-max/outputs/<project_id>/03_shots.json --script cong-pro-max/outputs/<project_id>/01_script.json --characters cong-pro-max/outputs/<project_id>/02_characters.json --world cong-pro-max/outputs/<project_id>/02_locations_props.json
+node cong-pro-max/skills/video-shot-prompt-director/scripts/validate_shots.mjs cong-pro-max/outputs/<project_id>/step-3/03_shots.json --script cong-pro-max/outputs/<project_id>/step-1/01_script.json --characters cong-pro-max/outputs/<project_id>/step-2/02_characters.json --world cong-pro-max/outputs/<project_id>/step-2/02_locations_props.json
 ```
 Fix every `[ERROR]` and review every `[WARN]` until exit code `0` (`[PASS]`).
 

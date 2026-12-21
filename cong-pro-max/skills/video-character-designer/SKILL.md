@@ -23,8 +23,8 @@ Reads the Stage 1 script (`01_script.json`) and produces a **human-reviewable Ch
 ## Workflow
 
 ### 1. Load inputs
-- Read `cong-pro-max/outputs/<project_id>/01_script.json` (preferred). If Stage 1 was not run yet, accept a user-provided script/text and confirm `project_id`, `prompt_language` (default `"en"`), and `style_bible.visual_style`.
-- Optionally read `01_script.md` for emotional tone and `series-bible.json` if writing an episode of a recurring series.
+- Read `cong-pro-max/outputs/<project_id>/step-1/01_script.json` (preferred). If Stage 1 was not run yet, accept a user-provided script/text and confirm `project_id`, `prompt_language` (default `"en"`), and `style_bible.visual_style`.
+- Optionally read `step-1/01_script.md` for emotional tone and `cong-pro-max/series-bibles/<series_id>.bible.json` if writing an episode of a recurring series.
 - Read [character-output-format.md](./references/character-output-format.md) before authoring `02_characters.json`.
 
 ### 2. Audit every character in the script
@@ -48,7 +48,7 @@ Reads the Stage 1 script (`01_script.json`) and produces a **human-reviewable Ch
 - **Boundary discipline**: Do **NOT** generate `locations`, `props`, or shot-level `image_prompt` / `video_prompt` here.
 
 ### 5. Write Stage 2 character outputs
-Save both files under `cong-pro-max/outputs/<project_id>/`:
+Save both files under `cong-pro-max/outputs/<project_id>/step-2/`:
 1. **`02_characters.md`** — Clean Vietnamese Character Bible for user review:
    - Summary table (`id`, `name`, `role`, `view_type`, source: Series Bible vs new).
    - One card per character containing `visual_description`, `appearance_tags`, `reference_image_prompt.positive` / `negative`, and `voice_profile`.
@@ -57,7 +57,7 @@ Save both files under `cong-pro-max/outputs/<project_id>/`:
 ### 6. Validate `02_characters.json`
 Run from workspace root (include `--script` whenever `01_script.json` exists):
 ```bash
-node cong-pro-max/skills/video-character-designer/scripts/validate_characters.mjs cong-pro-max/outputs/<project_id>/02_characters.json --script cong-pro-max/outputs/<project_id>/01_script.json
+node cong-pro-max/skills/video-character-designer/scripts/validate_characters.mjs cong-pro-max/outputs/<project_id>/step-2/02_characters.json --script cong-pro-max/outputs/<project_id>/step-1/01_script.json
 ```
 Fix all `[ERROR]` lines and review any `[WARN]` lines until the command exits with code `0` (`[PASS]`).
 

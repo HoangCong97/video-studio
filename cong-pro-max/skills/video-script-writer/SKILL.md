@@ -23,7 +23,7 @@ Produces **human-reviewable Markdown** (`01_script.md`) and **contract-aligned J
 ### 1. Gather or confirm the brief
 Collect these inputs (if the user omits non-critical ones, state the defaults explicitly and proceed rather than blocking):
 - **Core idea / premise** (required — ask briefly if missing).
-- **Series Bible** (optional `series-bible.json` if writing an episode of a multi-episode series).
+- **Series Bible** (optional `cong-pro-max/series-bibles/<series_id>.bible.json` if writing an episode of a multi-episode series).
 - **`target_duration_sec`** (default: `30`–`60` based on idea scope; ask if ambiguous).
 - **`aspect_ratio`** (default: `"16:9"`; allowed: `"16:9"`, `"9:16"`, `"1:1"`, `"4:5"`, `"21:9"`).
 - **`language`** (default: `"vi"` for story, action summaries, narration, dialogue).
@@ -43,7 +43,7 @@ Read [script-output-format.md](./references/script-output-format.md) before auth
   - `project.aspect_ratio`: `"16:9" | "9:16" | "1:1" | "4:5" | "21:9"`
   - `characters[].role`: `"protagonist" | "supporting" | "antagonist" | "narrator" | "extra"`
   - `locations[].time_of_day`: `"dawn" | "morning" | "day" | "afternoon" | "sunset" | "dusk" | "night" | "unspecified"`
-- **Series Bible reuse**: When `series-bible.json` is provided, reuse existing IDs verbatim and set `"from_series_bible": true` on reused characters, locations, and props. Only invent new IDs for entities introduced in this episode.
+- **Series Bible reuse**: When `cong-pro-max/series-bibles/<series_id>.bible.json` is provided, reuse existing IDs verbatim and set `"from_series_bible": true` on reused characters, locations, and props. Only invent new IDs for entities introduced in this episode.
 - **Boundary discipline**: Do **NOT** generate `reference_image_prompt`, `image_prompt`, or `video_prompt` in Stage 1. Those belong strictly to Stages 2 and 3.
 
 ### 3. Design scenes, beats, and pacing
@@ -56,7 +56,7 @@ Read [script-output-format.md](./references/script-output-format.md) before auth
   - Every `location_id`, `character_id`, `speaker_id`, and `prop_id` referenced in scenes/beats must exist in the top-level `locations`, `characters`, or `props` arrays.
 
 ### 4. Write Stage 1 outputs
-Save both files under `cong-pro-max/outputs/<project_id>/`:
+Save both files under `cong-pro-max/outputs/<project_id>/step-1/`:
 1. **`01_script.md`** — Clean Vietnamese screenplay for user review containing:
    - Project header (title, logline, aspect ratio, target vs estimated duration, style bible).
    - Summary lists of Characters (`char_*`), Locations (`loc_*`), Props (`prop_*`).
@@ -67,7 +67,7 @@ Save both files under `cong-pro-max/outputs/<project_id>/`:
 ### 5. Validate `01_script.json`
 Run the validator from the workspace root:
 ```bash
-node cong-pro-max/skills/video-script-writer/scripts/validate_script.mjs cong-pro-max/outputs/<project_id>/01_script.json
+node cong-pro-max/skills/video-script-writer/scripts/validate_script.mjs cong-pro-max/outputs/<project_id>/step-1/01_script.json
 ```
 Fix every reported `[ERROR]` and review any `[WARN]` (duration drift > 20% or beats > 10s) until the script exits with code `0` (`[PASS]`).
 
