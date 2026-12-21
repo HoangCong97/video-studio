@@ -16,3 +16,4 @@ chrome://extensions -> bật Developer mode -> Load unpacked -> chọn thư mụ
 ## Checklist tool
 - [x] 1. Tạo dự án mới (mở flow.google.com -> click dự án -> click nút add -> lưu URL vào chrome.storage.local.currentProject)
 - Selector nằm ở extension/selectors.js
+- [~] 2. Tạo nhân vật (đọc characters[] từ JSON; chọn giọng theo voice_profile.flow_voice_name). File test: test/3chars.handoff.json

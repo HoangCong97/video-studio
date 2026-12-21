@@ -1,6 +1,6 @@
 {
   "$schema": "./video-handoff.schema.json",
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "project": {
     "id": "proj_rainy_cafe_001",
     "title": "Cuộc Hẹn Dưới Mưa",
@@ -44,7 +44,8 @@
         "age_range": "25-30",
         "tone": "warm, soft, slightly wistful",
         "language": "vi-VN",
-        "voice_id_hint": ""
+        "voice_id_hint": "",
+        "flow_voice_name": "Achird"
       },
       "extensions": {}
     },
@@ -69,7 +70,8 @@
         "age_range": "22-27",
         "tone": "gentle, sincere, calm",
         "language": "vi-VN",
-        "voice_id_hint": ""
+        "voice_id_hint": "",
+        "flow_voice_name": "Sulafat"
       },
       "extensions": {}
     }

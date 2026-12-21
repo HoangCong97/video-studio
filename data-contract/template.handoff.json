@@ -1,6 +1,6 @@
 {
   "$schema": "./video-handoff.schema.json",
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "project": {
     "id": "proj_template_001",
     "title": "<Tên dự án video>",
@@ -40,7 +40,8 @@
         "age_range": "20-30",
         "tone": "calm, clear",
         "language": "vi-VN",
-        "voice_id_hint": ""
+        "voice_id_hint": "",
+        "flow_voice_name": "Achernar"
       },
       "extensions": {}
     }

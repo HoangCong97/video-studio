@@ -1,0 +1,321 @@
+{
+    "$schema":  "./video-handoff.schema.json",
+    "schema_version":  "1.1.0",
+    "project":  {
+                    "id":  "proj_rainy_cafe_001",
+                    "title":  "Cuộc Hẹn Dưới Mưa",
+                    "logline":  "Trong quán cà phê nhỏ giữa đêm mưa, Minh chờ đợi Linh với một bức thư cũ chưa kịp trao.",
+                    "language":  "vi",
+                    "prompt_language":  "en",
+                    "aspect_ratio":  "16:9",
+                    "fps":  24,
+                    "target_duration_sec":  15,
+                    "style_bible":  {
+                                        "visual_style":  "cinematic photorealistic drama, natural skin texture, subtle 35mm film grain",
+                                        "color_palette":  "warm amber interior light contrasted with cool rain-blue exterior",
+                                        "lighting":  "soft tungsten pendant lights, wet neon reflections through glass window",
+                                        "camera_style":  "35mm and 50mm anamorphic lenses, shallow depth of field, gentle cinematic framing",
+                                        "negative_prompt_global":  "text, subtitle, watermark, logo, cartoon, blurry, deformed hands, extra fingers, oversaturated"
+                                    },
+                    "created_at":  "2026-12-21T10:55:00+07:00",
+                    "extensions":  {
+                                       "notes":  "Ví dụ minh họa đầy đủ 2 cảnh, 3 shot (~15 giây) cho team sản xuất review contract."
+                                   }
+                },
+    "characters":  [
+                       {
+                           "id":  "char_minh",
+                           "name":  "Minh",
+                           "role":  "protagonist",
+                           "visual_description":  "Nam người Việt 26 tuổi, dáng mảnh, tóc đen hơi rối rẽ lệch, mắt trầm buồn, mặc áo khoác dạ xám than bên ngoài áo len cổ lọ màu kem.",
+                           "appearance_tags":  [
+                                                   "vietnamese man 26yo",
+                                                   "slightly messy black hair",
+                                                   "charcoal wool coat",
+                                                   "cream turtleneck sweater"
+                                               ],
+                           "reference_image_prompt":  {
+                                                          "view_type":  "character_sheet",
+                                                          "positive":  "Character turnaround sheet of Minh, a 26-year-old Vietnamese man, lean build, slightly messy side-parted black hair, calm melancholy eyes, wearing a charcoal wool coat over a cream knit turtleneck sweater, front view, three-quarter view, and side profile on a clean neutral light-gray studio background, consistent facial structure and clothing, cinematic photorealistic lighting, high detail",
+                                                          "negative":  "different people, changing outfits, cropped head, harsh shadows, text, watermark"
+                                                      },
+                           "voice_profile":  {
+                                                 "gender":  "male",
+                                                 "age_range":  "25-30",
+                                                 "tone":  "warm, soft, slightly wistful",
+                                                 "language":  "vi-VN",
+                                                 "voice_id_hint":  "",
+                                                 "flow_voice_name":  "Achird"
+                                             },
+                           "extensions":  {
+
+                                          }
+                       },
+                       {
+                           "id":  "char_linh",
+                           "name":  "Linh",
+                           "role":  "supporting",
+                           "visual_description":  "Nữ người Việt 24 tuổi, tóc đen dài ngang vai hơi ướt vì mưa, gương mặt thanh tú, mặc áo trench coat màu be và mang túi xách da nâu nhỏ.",
+                           "appearance_tags":  [
+                                                   "vietnamese woman 24yo",
+                                                   "shoulder-length damp black hair",
+                                                   "beige trench coat",
+                                                   "small brown leather bag"
+                                               ],
+                           "reference_image_prompt":  {
+                                                          "view_type":  "character_sheet",
+                                                          "positive":  "Character turnaround sheet of Linh, a 24-year-old Vietnamese woman, gentle features, shoulder-length black hair lightly dampened at the ends, wearing a classic beige trench coat with a small brown leather crossbody bag, front view, three-quarter view, and side profile on a clean neutral light-gray studio background, consistent face and outfit, cinematic photorealistic lighting, high detail",
+                                                          "negative":  "different people, changing outfits, heavy makeup, cropped head, text, watermark"
+                                                      },
+                           "voice_profile":  {
+                                                 "gender":  "female",
+                                                 "age_range":  "22-27",
+                                                 "tone":  "gentle, sincere, calm",
+                                                 "language":  "vi-VN",
+                                                 "voice_id_hint":  "",
+                                                 "flow_voice_name":  "Sulafat"
+                                             },
+                           "extensions":  {
+
+                                          }
+                       },
+                       {
+                           "id":  "char_hung",
+                           "name":  "Hùng",
+                           "role":  "supporting",
+                           "visual_description":  "Ông chủ quán cà phê trung niên, dáng đầy đặn, tóc muối tiêu, tạp dề nâu",
+                           "appearance_tags":  [
+                                                   "vietnamese woman 24yo",
+                                                   "shoulder-length damp black hair",
+                                                   "beige trench coat",
+                                                   "small brown leather bag"
+                                               ],
+                           "reference_image_prompt":  {
+                                                          "view_type":  "character_sheet",
+                                                          "positive":  "character turnaround sheet of a middle-aged Vietnamese cafe owner, salt-and-pepper hair, kind face, brown apron over white shirt, front and side view, neutral studio background, consistent features",
+                                                          "negative":  "different people, changing outfits, heavy makeup, cropped head, text, watermark"
+                                                      },
+                           "voice_profile":  {
+                                                 "gender":  "male",
+                                                 "age_range":  "45-55",
+                                                 "tone":  "warm, friendly",
+                                                 "language":  "vi-VN",
+                                                 "voice_id_hint":  "",
+                                                 "flow_voice_name":  "Charon"
+                                             },
+                           "extensions":  {
+
+                                          }
+                       }
+                   ],
+    "locations":  [
+                      {
+                          "id":  "loc_cafe_rain",
+                          "name":  "Quán cà phê góc phố đêm mưa",
+                          "time_of_day":  "night",
+                          "atmosphere":  "Yên tĩnh, ấm cúng, hoài niệm với cơn mưa đêm ngoài cửa kính.",
+                          "visual_description":  "Quán cà phê vintage nhỏ với bàn gỗ sậm màu, đèn thả ánh vàng ấm, cửa sổ kính lớn hướng ra con phố ướt mưa phản chiếu ánh đèn xe, quầy pha chế gỗ ở hậu cảnh.",
+                          "reference_image_prompt":  {
+                                                         "positive":  "Wide establishing interior photograph of an empty cozy vintage Vietnamese coffee shop at night during heavy rain, dark wooden tables near a large rain-streaked glass window overlooking wet city streets with soft blue and red bokeh reflections, warm amber tungsten pendant lamps, wooden espresso counter softly lit in the background, cinematic photorealistic, 35mm film grain",
+                                                         "negative":  "people, crowds, bright fluorescent light, modern minimalist white interior, text, watermark"
+                                                     },
+                          "extensions":  {
+
+                                         }
+                      }
+                  ],
+    "props":  [
+                  {
+                      "id":  "prop_old_letter",
+                      "name":  "Bức thư cũ",
+                      "visual_description":  "Phong bì giấy kraft hơi ngả vàng, mép gấp có nếp nhăn cũ và đóng dấu sáp đỏ sẫm đã nứt nhẹ.",
+                      "reference_image_prompt":  {
+                                                     "positive":  "Studio reference close-up of a weathered vintage kraft paper envelope slightly yellowed with age, creased folded edges, sealed with a cracked dark crimson wax seal, resting flat on a dark neutral matte surface, soft directional lighting showing paper fiber texture, photorealistic, no readable handwriting",
+                                                     "negative":  "hands, readable text, modern white envelope, bright neon light, watermark"
+                                                 },
+                      "extensions":  {
+
+                                     }
+                  }
+              ],
+    "scenes":  [
+                   {
+                       "scene_id":  "sc_01",
+                       "order":  1,
+                       "title":  "Chờ đợi bên khung cửa mưa",
+                       "location_id":  "loc_cafe_rain",
+                       "summary":  "Minh ngồi một mình cạnh cửa sổ quán cà phê trong đêm mưa, ánh mắt dừng lại ở bức thư cũ trên bàn.",
+                       "mood":  "melancholic, quiet anticipation",
+                       "shots":  [
+                                     {
+                                         "shot_id":  "sc_01_sh_01",
+                                         "order":  1,
+                                         "duration_sec":  5,
+                                         "character_ids":  [
+                                                               "char_minh"
+                                                           ],
+                                         "prop_ids":  [
+                                                          "prop_old_letter"
+                                                      ],
+                                         "action_summary":  "Minh ngồi lặng lẽ bên cửa kính đầy nước mưa, khẽ chạm ngón tay vào bức thư cũ đặt cạnh tách cà phê nóng.",
+                                         "narration":  {
+                                                           "text":  "Cơn mưa đêm đó dài hơn cả những gì tôi tưởng, như thể chính thành phố cũng đang ngập ngừng.",
+                                                           "speaker_id":  "char_minh",
+                                                           "emotion":  "wistful, soft"
+                                                       },
+                                         "dialogue":  [
+
+                                                      ],
+                                         "image_prompt":  {
+                                                              "positive":  "Medium close-up of Minh (26-year-old Vietnamese man, slightly messy black hair, charcoal wool coat over cream turtleneck) seated at a dark wooden cafe table next to a large rain-streaked glass window at night, resting one hand gently beside a weathered kraft envelope with a dark crimson wax seal and a steaming ceramic coffee cup, cool blue street neon bokeh outside contrasting with warm amber pendant light on his face, cinematic photorealistic, 50mm anamorphic lens, shallow depth of field",
+                                                              "negative":  "smiling brightly, readable text on envelope, deformed hands, extra fingers, watermark",
+                                                              "shot_size":  "medium_close_up",
+                                                              "camera_angle":  "eye_level",
+                                                              "composition_notes":  "Minh positioned on the right third, rain-streaked window filling the left background.",
+                                                              "reference_ids":  [
+                                                                                    "char_minh",
+                                                                                    "loc_cafe_rain",
+                                                                                    "prop_old_letter"
+                                                                                ]
+                                                          },
+                                         "video_prompt":  {
+                                                              "motion_prompt":  "Very slow cinematic dolly in toward Minh\u0027s thoughtful expression. Raindrops slide steadily down the glass window beside him, delicate wisps of steam rise from the coffee cup, and his thumb lightly traces the edge of the old envelope.",
+                                                              "negative":  "fast movement, morphing face, flickering lights, jittering raindrops, sudden camera shake",
+                                                              "camera_movement":  "dolly_in",
+                                                              "motion_intensity":  "subtle",
+                                                              "transition_in":  "fade_in",
+                                                              "transition_out":  "cut"
+                                                          },
+                                         "audio_cues":  {
+                                                            "sfx":  [
+                                                                        "soft finger tap on paper envelope"
+                                                                    ],
+                                                            "bgm_mood":  "minimalist melancholic lo-fi piano",
+                                                            "ambience":  "steady rain on glass window, muted vintage cafe hum"
+                                                        },
+                                         "extensions":  {
+
+                                                        }
+                                     },
+                                     {
+                                         "shot_id":  "sc_01_sh_02",
+                                         "order":  2,
+                                         "duration_sec":  5,
+                                         "character_ids":  [
+                                                               "char_minh"
+                                                           ],
+                                         "prop_ids":  [
+                                                          "prop_old_letter"
+                                                      ],
+                                         "action_summary":  "Cận cảnh bàn tay Minh cầm bức thư cũ lên, khựng lại khi tiếng chuông cửa quán khẽ vang lên.",
+                                         "narration":  null,
+                                         "dialogue":  [
+
+                                                      ],
+                                         "image_prompt":  {
+                                                              "positive":  "Close-up shot focused on Minh\u0027s hand resting on the weathered vintage kraft envelope with a cracked dark crimson wax seal on the dark wooden cafe table, soft amber tungsten rim light highlighting paper grain and wood texture, blurred cream turtleneck sleeve and warm bokeh background of the cozy rainy cafe interior, cinematic photorealistic, shallow depth of field",
+                                                              "negative":  "readable text, extra fingers, deformed hand, harsh white lighting, watermark",
+                                                              "shot_size":  "close_up",
+                                                              "camera_angle":  "high_angle",
+                                                              "composition_notes":  "Envelope centered slightly below middle frame with warm coffee cup edge softly out of focus.",
+                                                              "reference_ids":  [
+                                                                                    "char_minh",
+                                                                                    "loc_cafe_rain",
+                                                                                    "prop_old_letter"
+                                                                                ]
+                                                          },
+                                         "video_prompt":  {
+                                                              "motion_prompt":  "Minh\u0027s fingers gently lift one corner of the old envelope, then pause still as if hearing the cafe door bell chime off-screen. Warm ambient light softly flickers on the table surface, subtle handheld breathing motion.",
+                                                              "negative":  "rapid motion, warping envelope, extra fingers appearing, flickering exposure",
+                                                              "camera_movement":  "static",
+                                                              "motion_intensity":  "subtle",
+                                                              "transition_in":  "cut",
+                                                              "transition_out":  "cut"
+                                                          },
+                                         "audio_cues":  {
+                                                            "sfx":  [
+                                                                        "paper rustle",
+                                                                        "vintage brass shop door bell chime off-screen"
+                                                                    ],
+                                                            "bgm_mood":  "piano pauses softly on a suspended chord",
+                                                            "ambience":  "steady rain on glass window"
+                                                        },
+                                         "extensions":  {
+
+                                                        }
+                                     }
+                                 ],
+                       "extensions":  {
+
+                                      }
+                   },
+                   {
+                       "scene_id":  "sc_02",
+                       "order":  2,
+                       "title":  "Linh bước vào quán",
+                       "location_id":  "loc_cafe_rain",
+                       "summary":  "Linh khép chiếc ô ướt ở ngưỡng cửa và tiến về phía bàn Minh, hai người nhìn nhau giữa ánh đèn vàng ấm.",
+                       "mood":  "warm relief, quiet emotional reunion",
+                       "shots":  [
+                                     {
+                                         "shot_id":  "sc_02_sh_01",
+                                         "order":  1,
+                                         "duration_sec":  5,
+                                         "character_ids":  [
+                                                               "char_minh",
+                                                               "char_linh"
+                                                           ],
+                                         "prop_ids":  [
+
+                                                      ],
+                                         "action_summary":  "Góc qua vai Minh thấy Linh trong áo trench coat be bước vào quán, khẽ mỉm cười chào Minh.",
+                                         "narration":  null,
+                                         "dialogue":  [
+                                                          {
+                                                              "character_id":  "char_linh",
+                                                              "text":  "Xin lỗi, em tới muộn. Anh chờ lâu lắm rồi phải không?",
+                                                              "emotion":  "gentle, apologetic smile"
+                                                          }
+                                                      ],
+                                         "image_prompt":  {
+                                                              "positive":  "Over-the-shoulder medium shot from behind Minh\u0027s left shoulder (charcoal wool coat, slightly out of focus in foreground) looking toward Linh (24-year-old Vietnamese woman, shoulder-length damp black hair, beige trench coat, small brown leather crossbody bag) standing near the warm wooden cafe doorway with rain-wet street lights glowing behind her, offering a soft relieved smile, warm amber interior lighting, cinematic photorealistic, 35mm anamorphic lens",
+                                                              "negative":  "distorted faces, extra people crowding frame, bright flash, text, watermark",
+                                                              "shot_size":  "over_the_shoulder",
+                                                              "camera_angle":  "eye_level",
+                                                              "composition_notes":  "Minh frames the left foreground softly blurred; Linh stands clear on the right third in warm doorway backlight.",
+                                                              "reference_ids":  [
+                                                                                    "char_minh",
+                                                                                    "char_linh",
+                                                                                    "loc_cafe_rain"
+                                                                                ]
+                                                          },
+                                         "video_prompt":  {
+                                                              "motion_prompt":  "Linh steps lightly forward into the warm cafe light, gently brushes a damp strand of hair behind her ear, and smiles softly toward Minh while speaking her line. Minh\u0027s blurred shoulder relaxes slightly in the foreground. Smooth gentle pan right following her step.",
+                                                              "negative":  "distorted lip movement, sudden jump, warping faces, stiff mannequin motion",
+                                                              "camera_movement":  "pan_right",
+                                                              "motion_intensity":  "moderate",
+                                                              "transition_in":  "cut",
+                                                              "transition_out":  "fade_out"
+                                                          },
+                                         "audio_cues":  {
+                                                            "sfx":  [
+                                                                        "soft footsteps on wooden floor",
+                                                                        "umbrella shaking water softly"
+                                                                    ],
+                                                            "bgm_mood":  "warm hopeful acoustic piano swell",
+                                                            "ambience":  "softened rain behind closed cafe door, cozy room tone"
+                                                        },
+                                         "extensions":  {
+
+                                                        }
+                                     }
+                                 ],
+                       "extensions":  {
+
+                                      }
+                   }
+               ],
+    "extensions":  {
+
+                   }
+}

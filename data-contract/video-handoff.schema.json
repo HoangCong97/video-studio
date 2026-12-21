@@ -222,6 +222,11 @@
         "voice_id_hint": {
           "type": "string",
           "description": "Gợi ý ID giọng TTS bên đồng nghiệp nếu đã có quy ước (tùy chọn)."
+        },
+        "flow_voice_name": {
+          "type": "string",
+          "enum": ["Achernar", "Achird", "Algenib", "Algieba", "Alnilam", "Aoede", "Autonoe", "Callirrhoe", "Charon", "Despina", "Enceladus", "Erinome", "Fenrir", "Gacrux", "Iapetus", "Kore", "Laomedeia", "Leda", "Orus", "Puck", "Pulcherrima", "Rasalgethi", "Sadachbia", "Sadaltager", "Schedar", "Sulafat", "Umbriel", "Vindemiatrix", "Zephyr", "Zubenelgenubi"],
+          "description": "Tên giọng nói chọn trên Google Flow (30 giọng có sẵn). Tool tạo nhân vật dùng trường này để chọn giọng."
         }
       }
     },

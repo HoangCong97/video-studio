@@ -1,13 +1,14 @@
 ﻿{
   "manifest_version": 3,
   "name": "Video Studio Crawler",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "permissions": ["storage", "downloads", "tabs", "scripting"],
   "host_permissions": ["https://flow.google.com/*", "https://labs.google/*"],
   "background": {"service_worker": "background.js"},
   "content_scripts": [{
     "matches": ["https://flow.google.com/*", "https://labs.google/*"],
-    "js": ["selectors.js", "content.js"]
+    "js": ["selectors.js", "content.js", "characters.js"]
   }],
   "action": {"default_popup": "popup.html"}
 }
+
