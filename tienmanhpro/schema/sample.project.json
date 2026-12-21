@@ -1,0 +1,6 @@
+﻿{
+  "title": "Demo",
+  "style": "cinematic, 35mm",
+  "characters": [{"id": "c1", "name": "Lan", "image_prompt": "young woman, black long hair, white dress"}],
+  "scenes": [{"id": "s1", "characters": ["c1"], "image_prompt": "Lan standing in rain on a street at night", "video_prompt": "slow push-in, rain falling, she looks up", "duration_sec": 8}]
+}
