@@ -1,0 +1,140 @@
+{
+  "$schema": "./video-handoff.schema.json",
+  "schema_version": "1.0.0",
+  "project": {
+    "id": "proj_template_001",
+    "title": "<Tên dự án video>",
+    "logline": "<Tóm tắt cốt truyện chính trong 1–2 câu>",
+    "language": "vi",
+    "prompt_language": "en",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "target_duration_sec": 30,
+    "style_bible": {
+      "visual_style": "<Ví dụ: cinematic photorealistic, subtle film grain>",
+      "color_palette": "<Ví dụ: teal and amber tones>",
+      "lighting": "<Ví dụ: moody soft rim lighting>",
+      "camera_style": "<Ví dụ: 35mm lens, shallow depth of field>",
+      "negative_prompt_global": "text, watermark, logo, blurry, deformed hands, extra fingers, low quality"
+    },
+    "created_at": "2026-12-21T00:00:00Z",
+    "extensions": {}
+  },
+  "characters": [
+    {
+      "id": "char_main_01",
+      "name": "<Tên nhân vật chính>",
+      "role": "protagonist",
+      "visual_description": "<Mô tả ngoại hình, độ tuổi, kiểu tóc, trang phục cố định của nhân vật>",
+      "appearance_tags": [
+        "<tag ngoại hình 1>",
+        "<tag trang phục 1>"
+      ],
+      "reference_image_prompt": {
+        "view_type": "character_sheet",
+        "positive": "<English prompt: character turnaround sheet, front and side view, neutral studio background, consistent outfit and facial features, ...>",
+        "negative": "multiple different people, inconsistent outfit, cropped head, text, watermark"
+      },
+      "voice_profile": {
+        "gender": "neutral",
+        "age_range": "20-30",
+        "tone": "calm, clear",
+        "language": "vi-VN",
+        "voice_id_hint": ""
+      },
+      "extensions": {}
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_main_01",
+      "name": "<Tên bối cảnh chính>",
+      "time_of_day": "night",
+      "atmosphere": "<Thời tiết, không khí, cảm xúc>",
+      "visual_description": "<Mô tả kiến trúc, đồ vật chính, nguồn sáng đặc trưng>",
+      "reference_image_prompt": {
+        "positive": "<English prompt: establishing wide shot of the empty location, consistent lighting and architecture, no characters, ...>",
+        "negative": "people, crowds, text, watermark, distorted perspective"
+      },
+      "extensions": {}
+    }
+  ],
+  "props": [
+    {
+      "id": "prop_key_01",
+      "name": "<Tên đạo cụ quan trọng (có thể để mảng rỗng nếu không có)>",
+      "visual_description": "<Mô tả hình dáng, chất liệu, màu sắc đặc trưng>",
+      "reference_image_prompt": {
+        "positive": "<English prompt: isolated product-style reference of the prop on neutral background, detailed texture, ...>",
+        "negative": "hands holding object, cluttered background, text, watermark"
+      },
+      "extensions": {}
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "sc_01",
+      "order": 1,
+      "title": "<Tiêu đề cảnh 1>",
+      "location_id": "loc_main_01",
+      "summary": "<Tóm tắt diễn biến chính trong cảnh 1>",
+      "mood": "<Tâm trạng cảnh>",
+      "shots": [
+        {
+          "shot_id": "sc_01_sh_01",
+          "order": 1,
+          "duration_sec": 5,
+          "character_ids": [
+            "char_main_01"
+          ],
+          "prop_ids": [
+            "prop_key_01"
+          ],
+          "action_summary": "<Mô tả ngắn bằng tiếng Việt điều xảy ra trong shot này>",
+          "narration": {
+            "text": "<Lời dẫn voice-over nếu có, hoặc đặt narration: null>",
+            "speaker_id": null,
+            "emotion": "calm"
+          },
+          "dialogue": [
+            {
+              "character_id": "char_main_01",
+              "text": "<Câu thoại nếu có, hoặc để mảng dialogue: []>",
+              "emotion": "neutral"
+            }
+          ],
+          "image_prompt": {
+            "positive": "<English static keyframe prompt: shot size, subject pose, outfit, prop placement, location background, lighting, style>",
+            "negative": "text, watermark, extra fingers, deformed face",
+            "shot_size": "medium",
+            "camera_angle": "eye_level",
+            "composition_notes": "<Ghi chú bố cục, ví dụ: rule of thirds>",
+            "reference_ids": [
+              "char_main_01",
+              "loc_main_01",
+              "prop_key_01"
+            ]
+          },
+          "video_prompt": {
+            "motion_prompt": "<English motion prompt: character action, subtle facial movement, environmental motion, camera pace>",
+            "negative": "flickering, morphing, sudden jump cut, jitter",
+            "camera_movement": "dolly_in",
+            "motion_intensity": "subtle",
+            "transition_in": "fade_in",
+            "transition_out": "cut"
+          },
+          "audio_cues": {
+            "sfx": [
+              "<sound effect 1>"
+            ],
+            "bgm_mood": "<mood nhạc nền>",
+            "ambience": "<âm thanh môi trường nền>"
+          },
+          "extensions": {}
+        }
+      ],
+      "extensions": {}
+    }
+  ],
+  "extensions": {}
+}

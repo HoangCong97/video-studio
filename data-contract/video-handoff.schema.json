@@ -1,0 +1,682 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://video-studio.local/schemas/video-handoff-v1.0.0.schema.json",
+  "title": "AI Video Pre-Production Handoff Contract",
+  "description": "Data contract v1.0.0 bàn giao dữ liệu tiền kỳ video AI (kịch bản, nhân vật, bối cảnh, đạo cụ, image prompt, video prompt) từ bước tiền kỳ sang bước sản xuất (T2I/I2V/T2V/TTS/dựng).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project",
+    "characters",
+    "locations",
+    "scenes"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Đường dẫn tùy chọn trỏ tới file JSON Schema để IDE tự động kiểm tra và gợi ý."
+    },
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Phiên bản Data Contract theo chuẩn SemVer (ví dụ: \"1.0.0\")."
+    },
+    "project": {
+      "$ref": "#/$defs/project",
+      "description": "Thông tin tổng quan của dự án video và bộ quy tắc thẩm mỹ chung (Style Bible)."
+    },
+    "characters": {
+      "type": "array",
+      "description": "Danh sách nhân vật xuất hiện trong video để sinh ảnh tham chiếu (reference) và giữ đồng nhất.",
+      "items": {
+        "$ref": "#/$defs/character"
+      }
+    },
+    "locations": {
+      "type": "array",
+      "description": "Danh sách bối cảnh dùng chung giữa các cảnh (scene) để giữ đồng nhất không gian.",
+      "items": {
+        "$ref": "#/$defs/location"
+      }
+    },
+    "props": {
+      "type": "array",
+      "description": "Danh sách đạo cụ quan trọng cần giữ hình dáng nhất quán qua nhiều shot (tùy chọn).",
+      "items": {
+        "$ref": "#/$defs/prop"
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Danh sách các cảnh lớn (scene), mỗi cảnh chứa một hoặc nhiều shot.",
+      "items": {
+        "$ref": "#/$defs/scene"
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Không gian mở rộng tự do cho metadata hoặc tham số riêng của từng team/model."
+    }
+  },
+  "$defs": {
+    "extensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Không gian mở rộng tự do cho dữ liệu đặc thù của công cụ/model đầu nhận (ví dụ: seed, model_name, lora, cfg_scale)."
+    },
+    "prompt_pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["positive"],
+      "properties": {
+        "positive": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Prompt chính mô tả hình ảnh cần sinh (khuyến nghị viết bằng ngôn ngữ trong project.prompt_language, thường là tiếng Anh)."
+        },
+        "negative": {
+          "type": "string",
+          "description": "Prompt loại trừ các chi tiết không mong muốn (bổ sung cho style_bible.negative_prompt_global nếu có)."
+        }
+      }
+    },
+    "reference_image_prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["positive"],
+      "properties": {
+        "positive": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Prompt sinh ảnh tham chiếu nhân vật để dùng làm reference cho các shot sau."
+        },
+        "negative": {
+          "type": "string",
+          "description": "Prompt loại trừ riêng cho ảnh tham chiếu nhân vật."
+        },
+        "view_type": {
+          "type": "string",
+          "enum": ["character_sheet", "portrait", "full_body"],
+          "description": "Loại bố cục ảnh tham chiếu: character_sheet (nhiều góc), portrait (chân dung), hoặc full_body (toàn thân)."
+        }
+      }
+    },
+    "style_bible": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["visual_style"],
+      "properties": {
+        "visual_style": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Phong cách hình ảnh cốt lõi áp dụng xuyên suốt dự án (ví dụ: cinematic photorealistic, 3D animation, anime)."
+        },
+        "color_palette": {
+          "type": "string",
+          "description": "Bảng màu chủ đạo của toàn video."
+        },
+        "lighting": {
+          "type": "string",
+          "description": "Phong cách ánh sáng chung."
+        },
+        "camera_style": {
+          "type": "string",
+          "description": "Ngôn ngữ ống kính và quay phim chung (ví dụ: 35mm anamorphic, shallow depth of field)."
+        },
+        "negative_prompt_global": {
+          "type": "string",
+          "description": "Negative prompt mặc định áp dụng cho toàn bộ ảnh/video nếu model hỗ trợ."
+        }
+      }
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "language",
+        "prompt_language",
+        "aspect_ratio",
+        "target_duration_sec",
+        "style_bible"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+$",
+          "description": "Mã định danh dự án (chữ thường, số, gạch dưới hoặc gạch ngang)."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Tên dự án video."
+        },
+        "logline": {
+          "type": "string",
+          "description": "Tóm tắt cốt truyện chính trong 1–2 câu."
+        },
+        "language": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Mã ngôn ngữ cho kịch bản, mô tả hành động, lời dẫn và thoại (ví dụ: \"vi\")."
+        },
+        "prompt_language": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Mã ngôn ngữ cho các trường prompt sinh ảnh/video (thường là \"en\")."
+        },
+        "aspect_ratio": {
+          "type": "string",
+          "enum": ["16:9", "9:16", "1:1", "4:5", "21:9"],
+          "description": "Tỉ lệ khung hình đầu ra của video."
+        },
+        "fps": {
+          "type": "integer",
+          "minimum": 12,
+          "maximum": 60,
+          "description": "Tốc độ khung hình mục tiêu (tùy chọn, ví dụ: 24 hoặc 30)."
+        },
+        "target_duration_sec": {
+          "type": "number",
+          "minimum": 1,
+          "description": "Tổng thời lượng mục tiêu của video tính bằng giây."
+        },
+        "style_bible": {
+          "$ref": "#/$defs/style_bible",
+          "description": "Quy chuẩn thẩm mỹ dùng chung để giữ đồng nhất hình ảnh giữa các cảnh."
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Thời điểm tạo file handoff theo chuẩn ISO 8601 (tùy chọn)."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "voice_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gender": {
+          "type": "string",
+          "description": "Giới tính giọng đọc (ví dụ: male, female, neutral)."
+        },
+        "age_range": {
+          "type": "string",
+          "description": "Độ tuổi giọng đọc (ví dụ: 20-30, child, senior)."
+        },
+        "tone": {
+          "type": "string",
+          "description": "Âm sắc / cảm xúc chủ đạo (ví dụ: warm, calm, energetic)."
+        },
+        "language": {
+          "type": "string",
+          "description": "Ngôn ngữ giọng đọc (ví dụ: vi-VN)."
+        },
+        "voice_id_hint": {
+          "type": "string",
+          "description": "Gợi ý ID giọng TTS bên đồng nghiệp nếu đã có quy ước (tùy chọn)."
+        }
+      }
+    },
+    "character": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "role",
+        "visual_description",
+        "reference_image_prompt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^char_[a-z0-9_]+$",
+          "description": "ID duy nhất của nhân vật, bắt buộc bắt đầu bằng \"char_\"."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Tên hiển thị của nhân vật."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["protagonist", "supporting", "antagonist", "narrator", "extra"],
+          "description": "Vai trò của nhân vật trong kịch bản."
+        },
+        "visual_description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Mô tả ngoại hình, trang phục, đặc điểm nhận dạng cốt lõi của nhân vật."
+        },
+        "appearance_tags": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Danh sách từ khóa nhận diện nhanh để tái sử dụng hoặc gắn tag (tùy chọn)."
+        },
+        "reference_image_prompt": {
+          "$ref": "#/$defs/reference_image_prompt",
+          "description": "Prompt sinh ảnh tham chiếu cố định cho nhân vật."
+        },
+        "voice_profile": {
+          "anyOf": [
+            { "$ref": "#/$defs/voice_profile" },
+            { "type": "null" }
+          ],
+          "description": "Thông tin giọng đọc để đầu nhận map sang TTS (hoặc null nếu không cần)."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "location": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "visual_description",
+        "reference_image_prompt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^loc_[a-z0-9_]+$",
+          "description": "ID duy nhất của bối cảnh, bắt buộc bắt đầu bằng \"loc_\"."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Tên bối cảnh."
+        },
+        "time_of_day": {
+          "type": "string",
+          "enum": [
+            "dawn",
+            "morning",
+            "day",
+            "afternoon",
+            "sunset",
+            "dusk",
+            "night",
+            "unspecified"
+          ],
+          "description": "Thời điểm trong ngày của bối cảnh."
+        },
+        "atmosphere": {
+          "type": "string",
+          "description": "Không khí, thời tiết, cảm xúc của bối cảnh."
+        },
+        "visual_description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Mô tả chi tiết kiến trúc, vật thể, ánh sáng đặc trưng của bối cảnh."
+        },
+        "reference_image_prompt": {
+          "$ref": "#/$defs/prompt_pair",
+          "description": "Prompt sinh ảnh tham chiếu nền cho bối cảnh."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "prop": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "visual_description",
+        "reference_image_prompt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^prop_[a-z0-9_]+$",
+          "description": "ID duy nhất của đạo cụ, bắt buộc bắt đầu bằng \"prop_\"."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Tên đạo cụ."
+        },
+        "visual_description": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Mô tả hình dáng, chất liệu, màu sắc đặc trưng của đạo cụ."
+        },
+        "reference_image_prompt": {
+          "$ref": "#/$defs/prompt_pair",
+          "description": "Prompt sinh ảnh tham chiếu cho đạo cụ."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "narration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text"],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nội dung lời dẫn (voice-over) phát trong shot."
+        },
+        "speaker_id": {
+          "type": ["string", "null"],
+          "pattern": "^char_[a-z0-9_]+$",
+          "description": "ID nhân vật đọc lời dẫn (phải tồn tại trong characters[]), hoặc null nếu dùng giọng dẫn chung."
+        },
+        "emotion": {
+          "type": "string",
+          "description": "Cảm xúc/nhịp đọc gợi ý cho TTS."
+        }
+      }
+    },
+    "dialogue_line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["character_id", "text"],
+      "properties": {
+        "character_id": {
+          "type": "string",
+          "pattern": "^char_[a-z0-9_]+$",
+          "description": "ID nhân vật nói câu thoại này (phải tồn tại trong characters[])."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Nội dung câu thoại."
+        },
+        "emotion": {
+          "type": "string",
+          "description": "Cảm xúc/ngữ điệu khi nói câu thoại."
+        }
+      }
+    },
+    "image_prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["positive", "shot_size", "camera_angle", "reference_ids"],
+      "properties": {
+        "positive": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Prompt mô tả tĩnh cho khung hình đầu/keyframe (bố cục, ánh sáng, biểu cảm, trang phục)."
+        },
+        "negative": {
+          "type": "string",
+          "description": "Prompt loại trừ riêng cho shot này."
+        },
+        "shot_size": {
+          "type": "string",
+          "enum": [
+            "extreme_wide",
+            "wide",
+            "medium_wide",
+            "medium",
+            "medium_close_up",
+            "close_up",
+            "extreme_close_up",
+            "over_the_shoulder",
+            "pov"
+          ],
+          "description": "Cỡ cảnh máy quay."
+        },
+        "camera_angle": {
+          "type": "string",
+          "enum": [
+            "eye_level",
+            "low_angle",
+            "high_angle",
+            "birds_eye",
+            "dutch_angle"
+          ],
+          "description": "Góc đặt máy quay."
+        },
+        "composition_notes": {
+          "type": "string",
+          "description": "Ghi chú bố cục bổ sung (ví dụ: rule of thirds, foreground framing)."
+        },
+        "reference_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^(char|loc|prop)_[a-z0-9_]+$"
+          },
+          "description": "Danh sách ID ảnh tham chiếu (nhân vật/bối cảnh/đạo cụ) cần truyền kèm khi sinh ảnh keyframe."
+        }
+      }
+    },
+    "video_prompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "motion_prompt",
+        "camera_movement",
+        "motion_intensity",
+        "transition_out"
+      ],
+      "properties": {
+        "motion_prompt": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Prompt mô tả chuyển động động cho I2V/T2V (hành động nhân vật, tương tác vật lý, môi trường, nhịp độ)."
+        },
+        "negative": {
+          "type": "string",
+          "description": "Prompt loại trừ lỗi chuyển động (ví dụ: jitter, morphing, flickering)."
+        },
+        "camera_movement": {
+          "type": "string",
+          "enum": [
+            "static",
+            "pan_left",
+            "pan_right",
+            "tilt_up",
+            "tilt_down",
+            "dolly_in",
+            "dolly_out",
+            "tracking",
+            "orbit",
+            "handheld",
+            "zoom_in",
+            "zoom_out",
+            "crane_up",
+            "crane_down"
+          ],
+          "description": "Chuyển động máy quay chính trong shot."
+        },
+        "motion_intensity": {
+          "type": "string",
+          "enum": ["subtle", "moderate", "dynamic"],
+          "description": "Cường độ chuyển động tổng thể của shot."
+        },
+        "transition_in": {
+          "type": "string",
+          "enum": ["cut", "fade_in", "dissolve", "match_cut", "whip_pan", "none"],
+          "description": "Hiệu ứng chuyển cảnh đầu shot (tùy chọn)."
+        },
+        "transition_out": {
+          "type": "string",
+          "enum": ["cut", "fade_out", "dissolve", "match_cut", "whip_pan", "none"],
+          "description": "Hiệu ứng chuyển cảnh cuối shot sang shot kế tiếp."
+        }
+      }
+    },
+    "audio_cues": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sfx": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Danh sách hiệu ứng âm thanh cụ thể trong shot."
+        },
+        "bgm_mood": {
+          "type": "string",
+          "description": "Tâm trạng/thể loại nhạc nền gợi ý."
+        },
+        "ambience": {
+          "type": "string",
+          "description": "Âm thanh môi trường nền (ví dụ: rain on window, distant traffic)."
+        }
+      }
+    },
+    "shot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "shot_id",
+        "order",
+        "duration_sec",
+        "character_ids",
+        "action_summary",
+        "image_prompt",
+        "video_prompt"
+      ],
+      "properties": {
+        "shot_id": {
+          "type": "string",
+          "pattern": "^sc_[0-9]{2,3}_sh_[0-9]{2,3}$",
+          "description": "ID duy nhất của shot, theo mẫu \"sc_01_sh_01\"."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Thứ tự shot trong cảnh (bắt đầu từ 1)."
+        },
+        "duration_sec": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60,
+          "description": "Thời lượng dự kiến của shot tính bằng giây (khuyến nghị 4–8s cho hầu hết model video AI)."
+        },
+        "character_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^char_[a-z0-9_]+$"
+          },
+          "description": "Danh sách ID nhân vật xuất hiện trong khung hình của shot (có thể là mảng rỗng)."
+        },
+        "prop_ids": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^prop_[a-z0-9_]+$"
+          },
+          "description": "Danh sách ID đạo cụ xuất hiện trong shot (tùy chọn)."
+        },
+        "action_summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Mô tả ngắn bằng ngôn ngữ project.language về chuyện gì xảy ra trong shot này."
+        },
+        "narration": {
+          "anyOf": [
+            { "$ref": "#/$defs/narration" },
+            { "type": "null" }
+          ],
+          "description": "Lời dẫn/voice-over cho shot (hoặc null nếu không có)."
+        },
+        "dialogue": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dialogue_line"
+          },
+          "description": "Danh sách câu thoại nhân vật trong shot theo thứ tự phát."
+        },
+        "image_prompt": {
+          "$ref": "#/$defs/image_prompt",
+          "description": "Prompt sinh ảnh tĩnh (keyframe) cho shot."
+        },
+        "video_prompt": {
+          "$ref": "#/$defs/video_prompt",
+          "description": "Prompt sinh chuyển động video cho shot."
+        },
+        "audio_cues": {
+          "$ref": "#/$defs/audio_cues",
+          "description": "Gợi ý âm thanh (SFX, nhạc nền, ambience) cho khâu hậu kỳ/audio AI."
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scene_id",
+        "order",
+        "title",
+        "location_id",
+        "summary",
+        "shots"
+      ],
+      "properties": {
+        "scene_id": {
+          "type": "string",
+          "pattern": "^sc_[0-9]{2,3}$",
+          "description": "ID duy nhất của cảnh, theo mẫu \"sc_01\"."
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Thứ tự cảnh trong kịch bản (bắt đầu từ 1)."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Tiêu đề ngắn của cảnh."
+        },
+        "location_id": {
+          "type": ["string", "null"],
+          "pattern": "^loc_[a-z0-9_]+$",
+          "description": "ID bối cảnh chính của cảnh (phải tồn tại trong locations[]), hoặc null nếu không gắn bối cảnh cố định."
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Tóm tắt diễn biến chính của cảnh."
+        },
+        "mood": {
+          "type": "string",
+          "description": "Tâm trạng/cảm xúc chủ đạo của cảnh (tùy chọn)."
+        },
+        "shots": {
+          "type": "array",
+          "minItems": 1,
+          "description": "Danh sách các shot cấu thành cảnh này.",
+          "items": {
+            "$ref": "#/$defs/shot"
+          }
+        },
+        "extensions": {
+          "$ref": "#/$defs/extensions"
+        }
+      }
+    }
+  }
+}
