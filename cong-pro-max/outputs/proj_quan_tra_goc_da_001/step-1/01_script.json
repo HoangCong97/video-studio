@@ -1,0 +1,651 @@
+{
+  "schema_version": "1.1.0",
+  "stage": "01_script",
+  "project": {
+    "id": "proj_quan_tra_goc_da_001",
+    "title": "Quán Trà Đêm Dưới Gốc Đa",
+    "logline": "Giữa đêm sương dày lúc 2 giờ sáng, xe máy của Nam chết máy ngay trước một quán trà đèn dầu dưới gốc đa cổ thụ; kinh hãi tháo chạy trước khi kịp uống cạn chén trà lạnh buốt, anh suýt mất mạng ở khúc cua tử thần — để rồi rạng sáng quay lại phát hiện sự thật rợn người ẩn sau ngôi miếu hoang.",
+    "language": "vi",
+    "prompt_language": "en",
+    "aspect_ratio": "16:9",
+    "fps": 24,
+    "target_duration_sec": 180,
+    "style_bible": {
+      "visual_style": "cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture",
+      "color_palette": "sickly cold midnight-blue and damp teal fog contrasted with flickering dim amber oil-lamp light and bleak ash-gray dawn",
+      "lighting": "oppressive low-key horror lighting with deep impenetrable shadows, harsh upward oil-lamp underlighting, flickering silhouette distortions, and diffused cold dawn haze",
+      "camera_style": "35mm and 50mm anamorphic lenses, shallow depth of field, slow creeping push-ins, lingering static uncanny frames, sharp whip glance to mirrors",
+      "negative_prompt_global": "text, subtitle, watermark, logo, gore, blood, mutilated body, grotesque demon monster, cartoon, anime, blurry, deformed hands, extra fingers, oversaturated"
+    },
+    "created_at": "2026-12-21T16:10:00+07:00"
+  },
+  "characters": [
+    {
+      "id": "char_nam",
+      "name": "Nam",
+      "role": "protagonist",
+      "visual_description": "Nam người Việt 27 tuổi, dáng người cao vừa, tóc đen ngắn hơi rối ẩm sương, gương mặt góc cạnh dễ nhìn, mặc áo khoác gió xanh navy sẫm bên ngoài áo thun xám, quần jeans tối màu, đeo ba lô vải đen, đi giày thể thao xám.",
+      "voice_profile": {
+        "gender": "male",
+        "age_range": "25-30",
+        "tone": "low, breathless, increasingly terrified",
+        "language": "vi-VN"
+      },
+      "from_series_bible": false
+    },
+    {
+      "id": "char_ba_lao",
+      "name": "Bà Lão Quán Trà",
+      "role": "supporting",
+      "visual_description": "Bà lão người Việt khoảng 70 tuổi, dáng gầy khẳng khiu, tóc bạc búi chặt sau gáy cài trâm gỗ sẫm, mặc áo bà ba màu nâu gụ cũ sờn và quần lụa đen rủ dài, da mặt nhăn nheo tái nhợt, đôi bàn tay gầy guộc ngón thon dài, đôi mắt đen sâu thẳm mở trừng không chớp và nụ cười mỏng đông cứng trong bóng tối.",
+      "voice_profile": {
+        "gender": "female",
+        "age_range": "65-75",
+        "tone": "icy slow, softly raspy, hauntingly hollow whisper",
+        "language": "vi-VN"
+      },
+      "from_series_bible": false
+    },
+    {
+      "id": "char_ong_tu",
+      "name": "Ông Tư",
+      "role": "supporting",
+      "visual_description": "Người đàn ông trung niên vùng quê khoảng 58 tuổi, dáng chắc khỏe, da rám nắng, tóc điểm bạc cắt ngắn, mặc áo sơ mi kẻ sọc nâu sờn cổ, quần vải tối màu xắn nhẹ ống, đội mũ lưỡi trai vải kaki cũ.",
+      "voice_profile": {
+        "gender": "male",
+        "age_range": "55-62",
+        "tone": "urgent, gravelly, frightened and solemn",
+        "language": "vi-VN"
+      },
+      "from_series_bible": false
+    }
+  ],
+  "locations": [
+    {
+      "id": "loc_misty_road_night",
+      "name": "Đoạn đường đèo phủ sương lúc nửa đêm",
+      "time_of_day": "night",
+      "atmosphere": "Ngột ngạt, buốt lạnh, sương trắng đặc quánh như nuốt chửng mọi âm thanh và ánh sáng.",
+      "visual_description": "Con đường nhựa nhỏ uốn lượn ven sườn đồi vùng quê miền Bắc Việt Nam, hai bên là bụi tre già rủ bóng đen kịt và cỏ dại ẩm ướt chìm trong màn sương trắng dày đặc lúc nửa đêm, không một bóng đèn đường.",
+      "from_series_bible": false
+    },
+    {
+      "id": "loc_banyan_tea_stall",
+      "name": "Quán trà đèn dầu dưới gốc đa cổ thụ",
+      "time_of_day": "night",
+      "atmosphere": "Quỷ dị, lạnh gáy, bóng tối đặc quánh ép sát quanh vệt sáng đèn dầu vàng vọt chập chờn.",
+      "visual_description": "Chòi tre mái lá xập xệ nép sâu dưới bộ rễ xù xì khổng lồ như những cánh tay khô của cây đa cổ thụ ven đường, bên trong chỉ có bộ bàn ghế tre cũ ẩm mốc, ấm tích đất nung đen nhẻm và ngọn đèn dầu vàng vọt hắt bóng méo mó lên vách tre.",
+      "from_series_bible": false
+    },
+    {
+      "id": "loc_foggy_curve_night",
+      "name": "Khúc cua tay áo phía trước gốc đa",
+      "time_of_day": "night",
+      "atmosphere": "Ngạt thở, hiểm họa rình rập, tầm nhìn bị màn sương dày đặc bịt kín hoàn toàn.",
+      "visual_description": "Khúc cua gấp sát mép vực sườn đồi tối đen, mặt đường nhựa ẩm ướt bóng loáng trơn trượt, lan can thép hoen gỉ cong vênh đầy vết va quẹt cũ, sương mù dày đặc cuộn thấp sát mặt đất.",
+      "from_series_bible": false
+    },
+    {
+      "id": "loc_banyan_shrine_dawn",
+      "name": "Ngôi miếu hoang dưới gốc đa lúc rạng sáng",
+      "time_of_day": "dawn",
+      "atmosphere": "U ám, rợn ngợp, se lạnh đến tận xương tủy dưới ánh bình minh xám tro mờ đục.",
+      "visual_description": "Cùng gốc đa cổ thụ khổng lồ ven đường trong ánh bình minh xám tro còn đặc sương mỏng; không hề có chòi tre mà thay bằng ngôi miếu gạch đổ nát phủ kín rêu xanh ẩm nép sâu trong hốc rễ tối đen, phía trước có bệ đá rêu và bát hương đầy tro xám.",
+      "from_series_bible": false
+    }
+  ],
+  "props": [
+    {
+      "id": "prop_oil_lamp",
+      "name": "Chiếc đèn dầu cổ",
+      "visual_description": "Đèn dầu cổ thân gốm nâu sẫm có vết men nứt chân chim, bầu thủy tinh ám khói đen kịt một bên, bấc vải cháy ngọn lửa vàng đục chập chờn hắt bóng hất ngược.",
+      "from_series_bible": false
+    },
+    {
+      "id": "prop_cracked_teacup",
+      "name": "Chén trà gốm men rạn",
+      "visual_description": "Chén trà nhỏ bằng gốm men ngà rạn chân chim ố bẩn kiểu cũ, có vết sứt hình bán nguyệt sắc cạnh trên vành miệng chén.",
+      "from_series_bible": false
+    },
+    {
+      "id": "prop_old_motorbike",
+      "name": "Chiếc xe máy số cũ",
+      "visual_description": "Xe máy số phổ thông Việt Nam màu đen bạc đã cũ, bám bụi đất ẩm, gương chiếu hậu tròn hơi ố, đèn pha halogen ánh vàng yếu, yên xe đen bóng sương đêm.",
+      "from_series_bible": false
+    },
+    {
+      "id": "prop_faded_portrait",
+      "name": "Tấm ảnh thờ ố vàng",
+      "visual_description": "Khung ảnh gỗ nâu đen phủ bụi và vết mốc trắng đặt sâu trong hốc miếu tối, lồng bức ảnh đen trắng ố vàng của một bà lão tóc bạc búi chặt mặc áo bà ba cũ với ánh mắt nhìn thẳng không chớp.",
+      "from_series_bible": false
+    }
+  ],
+  "scenes": [
+    {
+      "scene_id": "sc_01",
+      "order": 1,
+      "title": "Lạc giữa màn sương lúc 2 giờ sáng",
+      "location_id": "loc_misty_road_night",
+      "summary": "Trên đường đèo ngột ngạt sương mù lúc 2 giờ sáng, Nam thoáng thấy bóng người kỳ dị trong gương chiếu hậu trước khi xe đột ngột chết máy ngay gần đốm lửa đèn dầu dưới gốc đa cổ thụ.",
+      "mood": "oppressive, eerie, foreboding dread",
+      "beats": [
+        {
+          "beat_id": "sc_01_bt_01",
+          "order": 1,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_old_motorbike"],
+          "action_summary": "Nam chạy chiếc xe máy số cũ xuyên qua màn sương trắng đặc quánh trên con đường đèo vắng lặng, hai bên rặng tre đen ngả bóng như vây kín.",
+          "narration": {
+            "text": "Hai giờ sáng, con đường đèo chìm trong sương lạnh, vắng đến mức nghe rõ tiếng tim đập.",
+            "speaker_id": "char_nam",
+            "emotion": "low, tense, uneasy"
+          },
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["low motorbike engine hum", "tires hissing on damp asphalt"],
+            "bgm_mood": "deep oppressive sub-bass drone",
+            "ambience": "cold night wind moaning through dark bamboo"
+          }
+        },
+        {
+          "beat_id": "sc_01_bt_02",
+          "order": 2,
+          "estimated_duration_sec": 6,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_old_motorbike"],
+          "action_summary": "Cận mặt gương chiếu hậu ố sương: trong tích tắc thoáng hiện một bóng người gầy gò khom lưng đứng bất động bên vệ đường; Nam giật mình ngoái lại thì phía sau hoàn toàn trống không.",
+          "narration": {
+            "text": "Trong gương chiếu hậu, thoáng có bóng người đứng bên vệ đường... quay lại thì trống không.",
+            "speaker_id": "char_nam",
+            "emotion": "startled, hushed, chilled"
+          },
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["sharp faint static whoosh", "quick breath catch"],
+            "bgm_mood": "sudden piercing low bowed sting",
+            "ambience": "creeping silence under wind"
+          }
+        },
+        {
+          "beat_id": "sc_01_bt_03",
+          "order": 3,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_old_motorbike"],
+          "action_summary": "Động cơ xe khựng giật mạnh rồi tắt lịm, đèn pha chớp hai cái rồi tắt ngấm chìm vào bóng tối; hơi thở Nam phả khói trắng dày trong cái lạnh đột ngột sập xuống.",
+          "narration": null,
+          "dialogue": [
+            {
+              "character_id": "char_nam",
+              "text": "Gì vậy trời... sao tự nhiên lạnh buốt thế này?",
+              "emotion": "nervous, shivering, muttered"
+            }
+          ],
+          "audio_cues": {
+            "sfx": ["engine sputter and die abruptly", "failed starter clicks", "metal kickstand scrape"],
+            "bgm_mood": "music drops sharply to suffocating void",
+            "ambience": "sudden plunging silence with faint distant owl"
+          }
+        },
+        {
+          "beat_id": "sc_01_bt_04",
+          "order": 4,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_old_motorbike", "prop_oil_lamp"],
+          "action_summary": "Gió bỗng rít ngược qua tán cây đa cổ thụ rủ đầy rễ khô; sâu giữa màn tối đặc quánh phía dưới gốc cây, một ngọn đèn dầu vàng đục đột ngột sáng lên chập chờn.",
+          "narration": {
+            "text": "Gió bỗng rít qua tán đa cổ thụ, ngay dưới gốc cây le lói một ngọn đèn dầu.",
+            "speaker_id": "char_nam",
+            "emotion": "wary, breathless, ominous"
+          },
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["eerie wind gust through dry leaves", "distant faint whisper in wind"],
+            "bgm_mood": "unsettling dissonant chord fading in",
+            "ambience": "damp mist settling heavily"
+          }
+        },
+        {
+          "beat_id": "sc_01_bt_05",
+          "order": 5,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_old_motorbike", "prop_oil_lamp"],
+          "action_summary": "Nam lặng lẽ dắt chiếc xe chết máy tiến về phía chòi tre xập xệ nép dưới rễ đa; sương đêm cuộn đặc quanh cổ chân anh và từ đâu đó vọng lại một tiếng mõ gỗ trầm đục.",
+          "narration": null,
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["slow wet gravel footsteps", "creaking dry bamboo", "single distant hollow wooden clapper"],
+            "bgm_mood": "slow suffocating horror tension pad",
+            "ambience": "dead cold forest air"
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "sc_02",
+      "order": 2,
+      "title": "Quán trà đèn dầu dưới gốc đa",
+      "location_id": "loc_banyan_tea_stall",
+      "summary": "Nam bước vào chòi trà của một bà lão không chớp mắt với những dấu hiệu quỷ dị rợn gáy: bóng hắt ngược lệch dáng, chén trà lạnh buốt lẫn tro nhang và gấu quần lơ lửng không chạm đất.",
+      "mood": "uncanny, suffocating terror, ghostly stillness",
+      "beats": [
+        {
+          "beat_id": "sc_02_bt_01",
+          "order": 1,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam", "char_ba_lao"],
+          "prop_ids": ["prop_oil_lamp"],
+          "action_summary": "Bên trong chòi tre tối tăm, Bà Lão Quán Trà ngồi thẳng đơ bất động phía sau ngọn đèn dầu hắt ngược ánh sáng lên nửa khuôn mặt, đôi mắt đen sâu thẳm khóa chặt vào Nam không hề chớp.",
+          "narration": {
+            "text": "Bà lão ngồi im như tượng đá bên ngọn đèn dầu, đôi mắt mở trừng chẳng hề chớp.",
+            "speaker_id": "char_nam",
+            "emotion": "creeped out, hushed, rigid"
+          },
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["sharp oil lamp wick crackle"],
+            "bgm_mood": "high brittle violin harmonic over low rumble",
+            "ambience": "oppressive heavy air under banyan roots"
+          }
+        },
+        {
+          "beat_id": "sc_02_bt_02",
+          "order": 2,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam", "char_ba_lao"],
+          "prop_ids": ["prop_old_motorbike"],
+          "action_summary": "Nam dựng xe ngoài hiên tối, ôm chặt mũ bảo hiểm trước ngực rồi dè dặt bước qua bậc cửa tre kẽo kẹt để hỏi thăm.",
+          "narration": null,
+          "dialogue": [
+            {
+              "character_id": "char_nam",
+              "text": "Dạ bà ơi, xe cháu chết máy... cho cháu ghé nhờ một lát được không ạ?",
+              "emotion": "polite, nervous, shaky breath"
+            }
+          ],
+          "audio_cues": {
+            "sfx": ["helmet buckle unclip", "loud hollow bamboo floorboard creak"],
+            "bgm_mood": "uneasy throbbing silence",
+            "ambience": "faint rustling leaves overhead"
+          }
+        },
+        {
+          "beat_id": "sc_02_bt_03",
+          "order": 3,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_ba_lao"],
+          "prop_ids": ["prop_cracked_teacup", "prop_oil_lamp"],
+          "action_summary": "Khóe môi Bà Lão kéo giãn chậm rãi thành một nụ cười đông cứng bất thường; đôi bàn tay tái nhợt gầy guộc ngón dài cầm ấm đất nung rót dòng nước sẫm màu vào chén gốm men rạn sứt miệng.",
+          "narration": null,
+          "dialogue": [
+            {
+              "character_id": "char_ba_lao",
+              "text": "Vào đi con... đường đèo sương độc lắm, uống cạn chén trà này cho ấm ruột.",
+              "emotion": "slow, hollow, eerily coaxing"
+            }
+          ],
+          "audio_cues": {
+            "sfx": ["thick muffled liquid pouring", "sharp porcelain clink"],
+            "bgm_mood": "creepy detuned minor lullaby note",
+            "ambience": "unnatural hushed night"
+          }
+        },
+        {
+          "beat_id": "sc_02_bt_04",
+          "order": 4,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam", "char_ba_lao"],
+          "prop_ids": ["prop_cracked_teacup", "prop_oil_lamp"],
+          "action_summary": "Bà đẩy chén trà bốc khói về phía Nam; ngọn lửa đèn dầu giật mạnh rạp xuống, nhưng chiếc bóng đổ trên vách tre phía sau lại đứng thẳng lênh khênh và cao vọt lệch hẳn tư thế khom lưng của bà.",
+          "narration": null,
+          "dialogue": [
+            {
+              "character_id": "char_ba_lao",
+              "text": "Uống nhanh đi con... đêm nay ở khúc cua kia lạnh lắm.",
+              "emotion": "low, cold, ominous whisper"
+            }
+          ],
+          "audio_cues": {
+            "sfx": ["flame violently fluttering", "cup scraping slowly across bamboo"],
+            "bgm_mood": "groaning low brass dread swell",
+            "ambience": "wind slamming softly against thatch wall"
+          }
+        },
+        {
+          "beat_id": "sc_02_bt_05",
+          "order": 5,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_cracked_teacup"],
+          "action_summary": "Nam nâng chén trà vẫn bốc làn khói mờ lên gần mặt nhưng lập tức đông cứng người: lớp gốm lạnh buốt như đá, trên mặt nước sẫm lợn cợn vụn tro xám và xộc lên mùi đất ẩm hòa hương trầm khét.",
+          "narration": {
+            "text": "Chén trà bốc khói mà lạnh buốt như băng... bên trong lợn cợn tro nhang và mùi đất ẩm.",
+            "speaker_id": "char_nam",
+            "emotion": "horrified, whispered, trembling"
+          },
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["sharp panicked gasp", "slow heavy muffled heartbeat"],
+            "bgm_mood": "shrill rising terror harmonic",
+            "ambience": "night insects dying away"
+          }
+        },
+        {
+          "beat_id": "sc_02_bt_06",
+          "order": 6,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam", "char_ba_lao"],
+          "prop_ids": ["prop_oil_lamp"],
+          "action_summary": "Ánh mắt Nam run rẩy hạ xuống dưới gầm bàn tre tối om: hai ống quần lụa đen rủ thõng lơ lửng cách mặt đất ẩm một gang tay, tuyệt nhiên không hề có bàn chân, khẽ đung đưa trong gió lạnh.",
+          "narration": null,
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["crickets abruptly cut dead silent", "long mournful dog howl echoing far away"],
+            "bgm_mood": "shearing screeching string tension peak",
+            "ambience": "vacuum-like dead silence"
+          }
+        },
+        {
+          "beat_id": "sc_02_bt_07",
+          "order": 7,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam", "char_ba_lao"],
+          "prop_ids": ["prop_cracked_teacup"],
+          "action_summary": "Mặt Nam cắt không còn giọt máu, anh buông vội chén trà còn nguyên vẹn đập xuống mặt bàn tre phát tiếng cạch khô khốc, hất đổ chiếc ghế tre phía sau và lắp bắp lùi ra cửa.",
+          "narration": null,
+          "dialogue": [
+            {
+              "character_id": "char_nam",
+              "text": "Cháu... cháu không uống đâu! Cháu phải đi ngay!",
+              "emotion": "panicked, choking, terrified"
+            }
+          ],
+          "audio_cues": {
+            "sfx": ["teacup slammed on bamboo", "bamboo stool toppling clatter", "stumbling rushed footsteps"],
+            "bgm_mood": "frantic pounding low pulse",
+            "ambience": "howling wind bursting in"
+          }
+        },
+        {
+          "beat_id": "sc_02_bt_08",
+          "order": 8,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam", "char_ba_lao"],
+          "prop_ids": ["prop_oil_lamp"],
+          "action_summary": "Bà Lão không đuổi theo, chỉ từ từ nghiêng đầu sang một góc lệch lạc thiếu tự nhiên; ngọn lửa đèn dầu bùng sáng vàng vọt phản chiếu hai con ngươi sáng lạnh khi bà thì thầm vang vọng.",
+          "narration": null,
+          "dialogue": [
+            {
+              "character_id": "char_ba_lao",
+              "text": "Không uống cũng được... nhưng khúc cua phía trước đang chờ con đấy.",
+              "emotion": "icy whispered echo, chillingly calm"
+            }
+          ],
+          "audio_cues": {
+            "sfx": ["lamp flame flaring loudly", "subtle low neck-creak crack"],
+            "bgm_mood": "dark ominous cello slide down",
+            "ambience": "eerie wind rushing through banyan roots"
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "sc_03",
+      "order": 3,
+      "title": "Khúc cua tử thần trong màn sương",
+      "location_id": "loc_foggy_curve_night",
+      "summary": "Tháo chạy trong kinh hãi khỏi bóng đen giữa đường, Nam phanh gấp sát mép vực và suýt bị xe tải mất lái nuốt chửng — khiến anh thoáng ngộ nhận lời nói lạnh gáy đêm qua đã cứu mạng mình.",
+      "mood": "frantic terror, breathless climax, false relief",
+      "beats": [
+        {
+          "beat_id": "sc_03_bt_01",
+          "order": 1,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_old_motorbike"],
+          "action_summary": "Nam hoảng loạn lao lên xe đạp máy nổ giòn rồi rồ ga bỏ chạy; khi liếc nhanh gương chiếu hậu, ngọn đèn dầu dưới gốc đa đã tắt ngấm và một bóng người đen kịt đứng sững giữa lòng đường nhìn theo.",
+          "narration": {
+            "text": "Tôi rồ ga tháo chạy, liếc gương chỉ thấy bóng đen đứng sững giữa đường nhìn theo.",
+            "speaker_id": "char_nam",
+            "emotion": "breathless, frantic, terrified"
+          },
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["frantic engine kick-start roar", "tires spraying wet gravel"],
+            "bgm_mood": "racing panicked heartbeat percussion",
+            "ambience": "screaming cold wind against visor"
+          }
+        },
+        {
+          "beat_id": "sc_03_bt_02",
+          "order": 2,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_old_motorbike"],
+          "action_summary": "Lao thẳng vào khúc cua tay áo mù đặc sương trắng, câu nói của bà lão dội vang trong mũ bảo hiểm; mồ hôi lạnh chảy ròng trên trán, Nam theo bản năng bóp chặt hai tay phanh hết cỡ.",
+          "narration": null,
+          "dialogue": [
+            {
+              "character_id": "char_nam",
+              "text": "Chết tiệt... chậm lại! Phanh lại!",
+              "emotion": "gasped, desperate, panicked"
+            }
+          ],
+          "audio_cues": {
+            "sfx": ["hard brake screech", "tires skidding on wet asphalt", "faint echoing whisper"],
+            "bgm_mood": "piercing terror riser climbing fast",
+            "ambience": "thick blinding fog"
+          }
+        },
+        {
+          "beat_id": "sc_03_bt_03",
+          "order": 3,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_old_motorbike"],
+          "action_summary": "Bánh xe Nam rê trượt sát lan can thép gỉ ngay khoảnh khắc hai luồng đèn pha trắng lóa xé rách màn sương; một chiếc xe tải lớn lao ngược chiều mất lái sượt ngang mũi xe anh trong tiếng còi hơi méo mó chát chúa.",
+          "narration": null,
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["deafening distorted truck air horn", "violently screeching wet tires", "crushing wind shockwave"],
+            "bgm_mood": "massive horror impact crash then sudden cut",
+            "ambience": "echoing hollow gorge rumble"
+          }
+        },
+        {
+          "beat_id": "sc_03_bt_04",
+          "order": 4,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_old_motorbike"],
+          "action_summary": "Tiếng gầm xe tải biến mất nhanh đến phi lý vào sự im lặng chết chóc; Nam run lẩy bẩy chống hai chân xuống mặt đường ướt, hơi thở đứt quãng thoáng nghĩ rằng lời cảnh báo quái dị vừa giữ mạng mình.",
+          "narration": {
+            "text": "Thoát chết trong gang tấc... tôi tưởng bà lão đêm qua đã cố tình giữ chân cứu mình.",
+            "speaker_id": "char_nam",
+            "emotion": "shaken, panting, uneasy relief"
+          },
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["ragged trembling panting", "hot motorbike engine ticking"],
+            "bgm_mood": "uneasy hollow piano note lingering",
+            "ambience": "unnatural stillness after impact"
+          }
+        },
+        {
+          "beat_id": "sc_03_bt_05",
+          "order": 5,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_old_motorbike"],
+          "action_summary": "Khi nền trời bắt đầu chuyển sắc xám tro lạnh lẽo, Nam cúi nhìn bàn tay vẫn còn vương vết tro nhang xám từ chén trà đêm qua; anh siết chặt ghi-đông rồi chậm rãi quay xe trở lại gốc đa để tìm câu trả lời.",
+          "narration": null,
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["gloves rubbing faintly", "low solemn engine rev turning around"],
+            "bgm_mood": "slow ominous creeping low strings",
+            "ambience": "bleak pre-dawn wind"
+          }
+        }
+      ]
+    },
+    {
+      "scene_id": "sc_04",
+      "order": 4,
+      "title": "Sự thật dưới ngôi miếu hoang",
+      "location_id": "loc_banyan_shrine_dawn",
+      "summary": "Quay lại gốc đa lúc rạng sáng, Nam phát hiện sự thật rợn người phía sau chén trà chưa uống cạn — và lạnh sống lưng khi hơi lạnh cùng dấu tay tro nhang bám chặt trên vai áo.",
+      "mood": "bleak horror twist, spine-chilling final stinger",
+      "beats": [
+        {
+          "beat_id": "sc_04_bt_01",
+          "order": 1,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_old_motorbike"],
+          "action_summary": "Trong ánh rạng sáng xám đục lạnh lẽo, Nam dừng xe đúng vị trí đêm qua nhưng máu trong người như đông cứng: chòi tre quán trà hoàn toàn không tồn tại.",
+          "narration": {
+            "text": "Trời hửng sáng, tôi quay lại gốc đa cũ... nhưng chòi trà đã biến mất không dấu vết.",
+            "speaker_id": "char_nam",
+            "emotion": "stunned, dread-filled, hushed"
+          },
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["motorbike engine cut dead", "cold morning gust through branches"],
+            "bgm_mood": "hollow bleak atmospheric drone",
+            "ambience": "eerily quiet dawn without birdsong"
+          }
+        },
+        {
+          "beat_id": "sc_04_bt_02",
+          "order": 2,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": [],
+          "action_summary": "Làn gió lạnh thổi dạt màn sương bám sát bộ rễ đa cổ thụ đen đúa, chậm rãi phơi bày ngôi miếu gạch đổ nát phủ đầy rêu xanh ẩm ướt nép sâu trong hốc cây tối.",
+          "narration": null,
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["dry leaves scraping stone", "creaking heavy banyan branches"],
+            "bgm_mood": "ominous low resonant temple bell",
+            "ambience": "damp eerie mist curling"
+          }
+        },
+        {
+          "beat_id": "sc_04_bt_03",
+          "order": 3,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_cracked_teacup"],
+          "action_summary": "Nam bước chầm chậm tới bệ đá rêu xanh, sững sờ nhìn đúng chiếc chén gốm men rạn sứt miệng đêm qua nằm trơ trọi, bên trong đục ngầu nước mưa pha tro nhang và một chiếc lá đa khô.",
+          "narration": {
+            "text": "Trên bệ đá là đúng chén trà sứt miệng, đầy nước mưa đục ngầu tro nhang và lá khô.",
+            "speaker_id": "char_nam",
+            "emotion": "chilled, horrified, hushed"
+          },
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["slow gravel steps halting", "subtle dry leaf curl"],
+            "bgm_mood": "tense unsettling bowed strings",
+            "ambience": "still suffocating air"
+          }
+        },
+        {
+          "beat_id": "sc_04_bt_04",
+          "order": 4,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_faded_portrait"],
+          "action_summary": "Anh run rẩy ngước nhìn vào hốc miếu tối đen: ba nén nhang mới vừa cháy dở còn tỏa sợi khói trắng mảnh uốn lượn thẳng trước một khung ảnh gỗ đầy bụi mốc.",
+          "narration": null,
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["faint incense ash flaking off"],
+            "bgm_mood": "creeping dread swell holding breath",
+            "ambience": "cold silence closing in"
+          }
+        },
+        {
+          "beat_id": "sc_04_bt_05",
+          "order": 5,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_faded_portrait"],
+          "action_summary": "Máy quay đẩy chậm sát vào tấm ảnh thờ đen trắng ố vàng: đúng gương mặt bà lão tóc bạc búi chặt, ánh mắt tối không chớp và nụ cười đông cứng như đang nhìn thẳng ra khỏi khung gỗ.",
+          "narration": null,
+          "dialogue": [],
+          "audio_cues": {
+            "sfx": ["sharp low horror chord hit", "faint distant echo of tea pouring"],
+            "bgm_mood": "icy piercing harmonic suspense",
+            "ambience": "dead frozen stillness"
+          }
+        },
+        {
+          "beat_id": "sc_04_bt_06",
+          "order": 6,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam", "char_ong_tu"],
+          "prop_ids": [],
+          "action_summary": "Tiếng bước chân sỏi dồn dập dừng lại sau lưng; Ông Tư đi thăm đồng sớm tái mặt khi thấy Nam đứng ngay trước miếu, vội hỏi bằng giọng hoảng hốt.",
+          "narration": null,
+          "dialogue": [
+            {
+              "character_id": "char_ong_tu",
+              "text": "Trời đất ơi! Đêm qua cậu ghé đây... cậu có uống chén trà nào không?!",
+              "emotion": "alarmed, frightened, urgent"
+            }
+          ],
+          "audio_cues": {
+            "sfx": ["urgent gravel footsteps stopping short"],
+            "bgm_mood": "sharp startled tension pulse",
+            "ambience": "chill wind stirring dry grass"
+          }
+        },
+        {
+          "beat_id": "sc_04_bt_07",
+          "order": 7,
+          "estimated_duration_sec": 7,
+          "character_ids": ["char_nam", "char_ong_tu"],
+          "prop_ids": ["prop_faded_portrait"],
+          "action_summary": "Ông Tư liếc trộm tấm ảnh thờ đầy sợ hãi rồi hạ giọng run rẩy nói ra sự thật khiến Nam đông cứng toàn thân.",
+          "narration": null,
+          "dialogue": [
+            {
+              "character_id": "char_ong_tu",
+              "text": "Bà ấy mất ở khúc cua kia... ai lỡ uống cạn sẽ mụ mị tay lái mà lao xuống vực thế mạng!",
+              "emotion": "trembling whisper, horrified, urgent"
+            }
+          ],
+          "audio_cues": {
+            "sfx": ["sharp trembling inhale"],
+            "bgm_mood": "dark crushing horror revelation chord",
+            "ambience": "wind suddenly dropping silent"
+          }
+        },
+        {
+          "beat_id": "sc_04_bt_08",
+          "order": 8,
+          "estimated_duration_sec": 6,
+          "character_ids": ["char_nam"],
+          "prop_ids": ["prop_faded_portrait"],
+          "action_summary": "Một luồng gió buốt phả sát sau gáy khiến Nam chết lặng; máy quay hạ nhanh xuống vai áo khoác xanh navy lộ rõ vệt tro nhang xám in hằn dấu năm ngón tay gầy guộc trước khi cắt đen đột ngột.",
+          "narration": null,
+          "dialogue": [
+            {
+              "character_id": "char_ba_lao",
+              "text": "Lần sau... nhớ uống cạn nhé con...",
+              "emotion": "icy whisper right behind ear, eerie haunting"
+            }
+          ],
+          "audio_cues": {
+            "sfx": ["icy close-ear breath whisper", "jarring low sub-boom slam to black"],
+            "bgm_mood": "violent abrupt cut to dead silence",
+            "ambience": "sudden suffocating quiet"
+          }
+        }
+      ]
+    }
+  ]
+}

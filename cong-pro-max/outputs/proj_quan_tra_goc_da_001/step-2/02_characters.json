@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.1.0",
+  "stage": "02_characters",
+  "project_id": "proj_quan_tra_goc_da_001",
+  "prompt_language": "en",
+  "style_bible": {
+    "visual_style": "cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture",
+    "color_palette": "sickly cold midnight-blue and damp teal fog contrasted with flickering dim amber oil-lamp light and bleak ash-gray dawn",
+    "lighting": "oppressive low-key horror lighting with deep impenetrable shadows, harsh upward oil-lamp underlighting, flickering silhouette distortions, and diffused cold dawn haze",
+    "camera_style": "35mm and 50mm anamorphic lenses, shallow depth of field, slow creeping push-ins, lingering static uncanny frames, sharp whip glance to mirrors",
+    "negative_prompt_global": "text, subtitle, watermark, logo, gore, blood, mutilated body, grotesque demon monster, cartoon, anime, blurry, deformed hands, extra fingers, oversaturated"
+  },
+  "characters": [
+    {
+      "id": "char_nam",
+      "name": "Nam",
+      "role": "protagonist",
+      "visual_description": "Nam người Việt 27 tuổi, dáng cao vừa mảnh khảnh (~1m74), gương mặt góc cạnh hơi hốc hác mệt mỏi với đôi mắt đen cảnh giác, tóc đen cắt ngắn hơi rối tự nhiên. Mặc áo khoác gió vải dù khóa kéo màu xanh navy sẫm bên ngoài áo thun cổ tròn màu xám tro, quần jeans dáng gọn màu xám than tối, đi giày thể thao vải xám cũ và đeo ba lô vải bố đen trơn.",
+      "appearance_tags": [
+        "vietnamese man 27yo",
+        "lean medium-tall build",
+        "short tousled black hair",
+        "angular tired face",
+        "dark navy nylon windbreaker",
+        "heather gray crew-neck t-shirt",
+        "dark charcoal jeans",
+        "black fabric backpack"
+      ],
+      "reference_image_prompt": {
+        "view_type": "character_sheet",
+        "positive": "Character turnaround sheet of Nam, a 27-year-old Vietnamese man, medium-tall lean build, angular tired face with dark watchful eyes, short slightly tousled black hair, wearing a dark navy zip-up nylon windbreaker jacket over a heather-gray crew-neck t-shirt, dark charcoal slim jeans, worn slate-gray running sneakers, and a plain matte-black fabric backpack, showing front view, three-quarter view, and side profile aligned head-to-toe on a plain neutral light-gray studio background, soft even neutral studio lighting, identical face, hair, and outfit across all views, empty relaxed hands, natural skin texture, cinematic photorealistic Vietnamese drama aesthetic, subtle 35mm film grain, high detail",
+        "negative": "multiple different people, inconsistent outfit, missing backpack on back or side view, helmet, holding props or phone, fog or outdoor background, dramatic colored lighting, cropped head or feet, text, watermark, deformed hands, extra limbs, cartoon, anime"
+      },
+      "voice_profile": {
+        "gender": "male",
+        "age_range": "25-30",
+        "tone": "low, breathless, increasingly terrified",
+        "language": "vi-VN",
+        "voice_id_hint": "",
+        "flow_voice_name": "Charon"
+      },
+      "extensions": {
+        "from_series_bible": false
+      }
+    },
+    {
+      "id": "char_ba_lao",
+      "name": "Bà Lão Quán Trà",
+      "role": "supporting",
+      "visual_description": "Bà lão người Việt khoảng 70 tuổi, dáng nhỏ gầy khẳng khiu (~1m52), gương mặt tái nhợt nhiều nếp nhăn sâu, mái tóc bạc búi chặt gọn gàng sau gáy cài trâm gỗ sẫm, đôi mắt đen sâu thẳm nghiêm nghị ít chớp và đôi môi mỏng khép kín hơi trầm tĩnh. Mặc áo bà ba truyền thống tay dài màu nâu gụ cũ sờn cài nút dọc phía trước, quần lụa đen ống rộng rủ dài chấm gót và đôi dép vải tối màu cũ.",
+      "appearance_tags": [
+        "elderly vietnamese woman 70yo",
+        "gaunt petite frame",
+        "tight silver hair bun with wooden pin",
+        "pale weathered wrinkled face",
+        "deep-set dark unblinking eyes",
+        "faded dark brown traditional ao ba ba",
+        "loose black silk trousers"
+      ],
+      "reference_image_prompt": {
+        "view_type": "character_sheet",
+        "positive": "Character turnaround sheet of an elderly Vietnamese woman around 70 years old, petite gaunt build, pale weathered wrinkled face with realistic elderly proportions, deep-set dark solemn eyes, thin lips set in a faint still expression, silver-gray hair pulled tightly back into a neat low bun secured with a dark carved wooden hairpin, wearing a faded dark mahogany-brown traditional Vietnamese ao ba ba button-front long-sleeve blouse, loose black silk trousers, and simple worn dark cloth slippers, standing grounded head-to-toe showing front view, three-quarter view, and side profile aligned cleanly on a plain neutral light-gray studio background, soft even neutral studio lighting, identical face, hair, and outfit across all views, empty relaxed thin weathered hands, natural skin texture, cinematic photorealistic aesthetic, subtle 35mm film grain, high detail",
+        "negative": "different people, inconsistent clothing, monster, zombie, ghost distortion, floating feet, gore, blood, holding teacup or oil lamp, dramatic dark shadow or fog background, tea stall background, cropped head or feet, text, watermark, deformed hands, extra limbs, cartoon, anime"
+      },
+      "voice_profile": {
+        "gender": "female",
+        "age_range": "65-75",
+        "tone": "icy slow, softly raspy, hauntingly hollow whisper",
+        "language": "vi-VN",
+        "voice_id_hint": "",
+        "flow_voice_name": "Gacrux"
+      },
+      "extensions": {
+        "from_series_bible": false
+      }
+    },
+    {
+      "id": "char_ong_tu",
+      "name": "Ông Tư",
+      "role": "supporting",
+      "visual_description": "Người đàn ông nông thôn Việt Nam khoảng 58 tuổi, dáng chắc khỏe đậm người (~1m68), da rám nắng phong sương có nếp nhăn quanh mắt, tóc điểm muối tiêu cắt ngắn dưới chiếc mũ lưỡi trai vải kaki nâu bạc màu. Mặc áo sơ mi dài tay kẻ sọc nâu be sờn cổ xắn nhẹ tay áo, quần vải lao động màu xám đậm xắn gấu nhẹ và ủng cao su thấp tối màu dính bụi.",
+      "appearance_tags": [
+        "rural vietnamese man 58yo",
+        "sturdy weathered build",
+        "sun-tanned lined face",
+        "faded khaki baseball cap",
+        "short salt-and-pepper hair",
+        "worn brown plaid collared shirt",
+        "dark slate work trousers"
+      ],
+      "reference_image_prompt": {
+        "view_type": "character_sheet",
+        "positive": "Character turnaround sheet of a 58-year-old rural Vietnamese man, sturdy weather-beaten build, sun-tanned lined face with solemn weary eyes, short salt-and-pepper hair beneath a faded khaki-brown cotton baseball cap, wearing a worn brown-and-beige plaid collared long-sleeve shirt with cuffs slightly rolled, dark slate-gray work trousers lightly rolled at the ankles, and dusty dark low rubber sandals, showing front view, three-quarter view, and side profile aligned head-to-toe on a plain neutral light-gray studio background, soft even neutral studio lighting, identical face, cap, and outfit across all views, empty relaxed hands, natural skin texture, cinematic photorealistic aesthetic, subtle 35mm film grain, high detail",
+        "negative": "different people, inconsistent outfit, missing cap on any view, holding tools or props, countryside or outdoor background, dramatic colored lighting, cropped head or feet, text, watermark, deformed hands, extra limbs, cartoon, anime"
+      },
+      "voice_profile": {
+        "gender": "male",
+        "age_range": "55-62",
+        "tone": "urgent, gravelly, frightened and solemn",
+        "language": "vi-VN",
+        "voice_id_hint": "",
+        "flow_voice_name": "Algenib"
+      },
+      "extensions": {
+        "from_series_bible": false
+      }
+    }
+  ]
+}
