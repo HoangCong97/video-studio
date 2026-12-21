@@ -12,3 +12,7 @@
 ## Chạy thử extension
 chrome://extensions -> bật Developer mode -> Load unpacked -> chọn thư mục `extension`.
 
+
+## Checklist tool
+- [x] 1. Tạo dự án mới (mở flow.google.com -> click dự án -> click nút add -> lưu URL vào chrome.storage.local.currentProject)
+- Selector nằm ở extension/selectors.js
