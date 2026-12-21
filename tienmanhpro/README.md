@@ -6,8 +6,9 @@
 3. Giai đoạn sau: gom extension thành app có giao diện điều khiển.
 
 ## Cấu trúc
-- `schema/project.schema.json`, `schema/sample.project.json`: schema tạm (cần chốt với đồng nghiệp)
+- Dữ liệu đầu vào: `../data-contract/*.handoff.json` (schema v1.0.0 của đồng nghiệp)
 - `extension/`: Chrome extension MV3 (khung ban đầu)
 
 ## Chạy thử extension
 chrome://extensions -> bật Developer mode -> Load unpacked -> chọn thư mục `extension`.
+
