@@ -24,7 +24,9 @@ Concrete rules for Stage 3 (`video-shot-prompt-director`), grounded verbatim in 
   - Canonical pattern: `medium_wide`/`medium` two-shot → `over_the_shoulder` (Speaker A) → `over_the_shoulder` or `medium_close_up` (Speaker B) → optional 3–4s silent `close_up` reaction shot.
   - **Vietnamese lip-sync hygiene**: For longer lines (5–8s), favor `over_the_shoulder` (behind speaker), `medium`, or cutting midway to listener reaction; reserve frontal `close_up` speaking shots for short, decisive lines (≤ 4–5s).
 - **Insert / Cutaway Shots**: `close_up` or `extreme_close_up` (`high_angle` or `eye_level`, 3–5s) on props/hands/environment. Also act as **continuity bridges** hiding large pose jumps between wider shots.
-- **180-Degree Axis & Eyeline Rule**: Lock each character's screen side and gaze vector per scene (`composition_notes` + `extensions.continuity.screen_direction`). Never flip sides across a direct cut unless crossed via a neutral cutaway (`extreme_close_up`, `birds_eye`, `pov`) or continuous `orbit`/`tracking` move.
+- **180-Degree Axis, Eyeline & Fixed-Landmark Lock**: Lock **both** each character's screen side/gaze vector **and** fixed spatial landmarks (shrine, doorway, table, guardrail) per scene inside `scene.extensions.axis_of_action` and `shot.extensions.continuity.screen_direction`. Never flip sides across a direct cut unless crossed via a neutral cutaway (`extreme_close_up`, `birds_eye`, `pov`) or continuous `orbit`/`tracking` move. When a character turns around to face a newcomer, verify fixed landmarks stay on their geometrically true side and never teleport behind the newcomer.
+- **Location Landmark Fidelity (No Foreign Landmarks)**: Never describe a signature landmark belonging to another `loc_*` inside a shot bound to the current `scene.location_id` (e.g., do not depict the ancient banyan tree inside a road-only `loc_misty_road_night` shot). Keep transition shots strictly inside the current location's locked visuals (e.g., distant light glow in the mist) and reveal the next landmark on Shot 1 of the next scene.
+- **Scene-Boundary Action Alignment**: Every shot's `action_summary` must match the exact `scene.location_id` and Frame-0 state depicted in `image_prompt` — never copy an exit verb from Scene N (e.g., *"jumps on motorbike outside the stall"*) onto a shot already placed inside Scene N+1 (e.g., *"speeding at the foggy curve"*).
 - **30-Degree / Framing-Shift Rule**: Cutting on the same subject requires shifting ≥ 1–2 steps on the `shot_size` ladder and/or changing `camera_angle` to avoid jump-cut stutter.
 
 ### 1.3 Visual Variety Guardrails (Exact Schema Enums)
@@ -70,6 +72,7 @@ Describe **ONLY the static initial keyframe (`t = 0s`)** in `project.prompt_lang
   3. All `prop_*` in `shot.prop_ids` visible in Frame 0.
 - **Exclude**: Off-screen `narration.speaker_id`, off-screen voices, hidden props, or any ID not locked in Stage 2.
 - **Bijective Sync**: Every `char_*` in `character_ids` and every `prop_*` in `prop_ids` must appear in `reference_ids` (no ghost refs, no missing visible refs).
+- **Reference-Conflict Avoidance (Partial-Body / Supernatural / Non-Face Inserts)**: If a shot intentionally omits or contradicts locked `character_sheet` anatomy or wardrobe (e.g., empty floating trouser cuffs with no feet/slippers, or a distant shadowy silhouette), omit that conflicting `char_*` from **both** `character_ids` and `reference_ids` and describe the fabric/silhouette directly in `image_prompt.positive` so the turnaround sheet never bleeds footwear or full-body features into Frame 0.
 - **Canonical Order & Cap**: `[...visible_char_ids, loc_id?, ...visible_prop_ids]` (`uniqueItems: true`). Target **1–3**, soft max **4** (multi-ref fidelity drops above 4).
 
 ### 2.5 `composition_notes` Craft
@@ -132,11 +135,11 @@ Never contradict the enum in text (e.g., never write `"handheld breathing"` or `
 ## 4. Cross-Shot Continuity Protocol
 
 ### 4.1 Six Continuity Locks (Shot N → Shot N+1)
-1. **Pose End → Start**: Shot N's settled pose/hand placement matches Shot N+1 Frame 0.
-2. **Prop State & Hand**: Track exact state (`dark` → `lit`, `sealed` → `open`, `left/right hand`).
+1. **Pose & Posture End → Start**: Shot N's settled pose/posture (`seated` vs `standing`, hand placement) matches Shot N+1 Frame 0 — bridge posture changes on-screen or with a cutaway.
+2. **Prop & Wearable States**: Track exact prop state (`dark` → `lit`, `sealed` → `open`, `left/right hand`) **and** transient wearable state (`wearable_states`: helmet worn/visor-up/held/absent, gloves on/off, jacket collar/ash stain) continuously across shots and scenes.
 3. **Lighting Direction & Color Temp**: Lock per `location_id` (naturally reversing on valid 180° reverse-angle OTS).
-4. **Screen Direction & 180° Line**: Keep side, travel vector, and eyelines consistent.
-5. **Progressive Narrative Deltas**: Once changed (damp hair, cracked/lit screen, tears), carry forward until reversed on-screen.
+4. **Screen Direction, 180° Line & Landmarks**: Keep side, travel vector, eyelines, and fixed landmarks geometrically consistent.
+5. **Progressive Narrative Deltas & Audio-Visual SFX Sync**: Once changed (damp hair, cracked/lit screen, ash smudge, tears), carry forward until reversed on-screen — and verify `audio_cues.sfx` never contradicts Frame-0 visuals (e.g., no `"gloves rubbing"` SFX on a shot depicting `"bare fingertips"`).
 6. **Insert Bridge**: Use a 3–4s prop/detail cutaway to hide large posture jumps (seated → standing).
 
 ### 4.2 Contract-Safe `shot.extensions.continuity` Structure
@@ -151,6 +154,9 @@ Never contradict the enum in text (e.g., never write `"handheld breathing"` or `
     "prop_states": {
       "prop_old_phone": "held in right hand, upper-right diagonal crack visible, screen faintly glowing cool blue"
     },
+    "wearable_states": {
+      "char_nam": "backpack on both shoulders; bare hands (no gloves); no helmet"
+    },
     "use_prev_last_frame": false
   }
 }
@@ -162,7 +168,7 @@ Never contradict the enum in text (e.g., never write `"handheld breathing"` or `
 
 ---
 
-## 5. Top 8 Failure Modes & Guardrails
+## 5. Top 11 Failure Modes & Guardrails
 
 1. **Keyframe Action-Compression** — Stuffing sequential verbs (*"lifts phone and turns"*) into `image_prompt.positive` causes double limbs or end-state generation. → *Guardrail*: Frame 0 stillness only; move all progression to `video_prompt.motion_prompt`.
 2. **Static Re-Description Bloat in `video_prompt`** — Repeating outfit/room descriptions in `motion_prompt` triggers flicker and morphing. → *Guardrail*: Delta/motion only (35–75 words).
@@ -172,3 +178,6 @@ Never contradict the enum in text (e.g., never write `"handheld breathing"` or `
 6. **Vietnamese TTS Overflow, Duplication, or Embedded Dialogue** — Cloning beat narration onto split shots, cramming > 3.5 w/s, or pasting spoken text into `motion_prompt`. → *Guardrail*: Cap `floor((duration_sec - 0.5) * 2.8)` words; conserve every line exactly once; never paste spoken text into `motion_prompt`.
 7. **Enum-vs-Text Contradiction, Monotony & Axis Flips** — `static` paired with `"handheld"`/`"pan"`; repeated `medium`+`eye_level`; 360° `orbit`; flipped 180° eyelines; mismatched transitions. → *Guardrail*: 1:1 enum-to-text sync; vary consecutive `(shot_size, camera_angle)`; cap `orbit` ≤ 30°; symmetric transition pairs.
 8. **Contract & Referential Violations** — Putting `source_beat_id`/`continuity` at top level of `shot`, invalid enums, or ad-hoc entity IDs. → *Guardrail*: Exact schema enums only; all Stage 3 metadata inside `shot.extensions`; never invent new entity IDs; run `validate_shots.mjs` + `data-contract/validate.mjs`.
+9. **Foreign Location Landmarks & Hero-Prop Duplication** — Drawing a Stage 2 landmark from another `loc_*` inside a mismatched scene, or baking a `prop_*` into a `loc_*` ref and passing both in `reference_ids` (spawns 2 lamps/cups). → *Guardrail*: Keep each shot strictly inside its `scene.location_id` visuals; keep hero props out of `loc_*` reference images.
+10. **Landmark Axis Teleport, Pose Jumps & Wearable/SFX Drift** — Turning a character around while teleporting the shrine/door behind the newcomer, skipping seated→standing transitions, randomly toggling helmets/gloves, or pairing `"bare fingertips"` visuals with `"gloves rubbing"` SFX. → *Guardrail*: Lock fixed landmarks in `axis_of_action`, track `wearable_states` per shot, align `action_summary` with `image_prompt`, and verify SFX against Frame 0.
+11. **Conflicting Character-Sheet Injection & Truncated Storyboards** — Passing a grounded full-body `character_sheet` into a shot requiring missing feet/floating hems (bleeds slippers back in), or collapsing `03_shots.md` into 1-line summaries without verbatim prompts. → *Guardrail*: Omit conflicting `char_*` from `character_ids`/`reference_ids` on partial/supernatural inserts, and write full prompt cards in `03_shots.md` verified with `--storyboard`.

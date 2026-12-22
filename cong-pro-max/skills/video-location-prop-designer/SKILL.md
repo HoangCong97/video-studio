@@ -41,7 +41,8 @@ Reads the Stage 1 script (`01_script.json`) and produces a **human-reviewable Wo
 - **Locations (`loc_*`)**:
   - Lock concrete architecture, spatial layout, materials, key landmarks, practical light sources, `time_of_day` enum (`"dawn" | "morning" | "day" | "afternoon" | "sunset" | "dusk" | "night" | "unspecified"`), and `atmosphere`.
   - Author `reference_image_prompt.positive` in `project.prompt_language` (default `"en"`) as a **wide establishing shot of the EMPTY location**, inheriting `project.style_bible` (`visual_style`, `color_palette`, `lighting`), with **no people, no crowds, no characters**.
-  - Author `reference_image_prompt.negative` excluding `people, crowds, characters, distorted perspective, text, watermark, blurry`.
+  - **No Hero-Prop Baking**: whenever an object is locked separately in `props[]` (e.g., oil lamp, teacup, portrait, motorbike), do **NOT** bake that hero prop into any `loc_*` `reference_image_prompt.positive`. Leave the table, altar, or roadside shoulder empty where the prop will sit and exclude the hero prop in `negative` so T2I never duplicates it when Stage 3 passes both `loc_*` and `prop_*` in `reference_ids`.
+  - Author `reference_image_prompt.negative` excluding `people, crowds, characters, distorted perspective, text, watermark, blurry` (plus any hero `prop_*` items).
 - **Props (`prop_*`)**:
   - Lock exact shape, relative scale feel, materials, colors, wear/aging, and distinctive visual details.
   - Author `reference_image_prompt.positive` in `project.prompt_language` as an **isolated studio/product-style close-up** on a **plain neutral matte surface/background** with soft directional lighting highlighting texture, inheriting `style_bible.visual_style`, with **no hands holding it and no cluttered background**.

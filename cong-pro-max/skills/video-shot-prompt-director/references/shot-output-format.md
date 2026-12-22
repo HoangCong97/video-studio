@@ -42,6 +42,9 @@ Never put `source_beat_id` or `continuity` at the top level of `shot`. Store the
     "prop_states": {
       "prop_old_phone": "held in right hand, screen lit dim cool blue, upper-right crack visible"
     },
+    "wearable_states": {
+      "char_nam": "backpack on both shoulders; bare hands (no gloves); no helmet"
+    },
     "use_prev_last_frame": false
   }
 }
@@ -52,7 +55,7 @@ Never put `source_beat_id` or `continuity` at the top level of `shot`. Store the
 Save at `cong-pro-max/outputs/<project_id>/step-3/03_shots.md` in clean Vietnamese (keeping English prompts verbatim for one-click copy-paste):
 1. **Header & Metadata Table**: `project_id`, `aspect_ratio`/`fps`, `prompt_language`, `target_duration_sec` vs total shot duration (% drift), scene/shot counts, average shot duration, `Style Bible` summary.
 2. **Master Shot List & Pacing Table**: `Shot ID | Scene | Beat nguồn | Thời lượng | Shot Size / Angle | Camera Move (Intensity) | Transition | Entities | Ref IDs | Lời (từ/s)`.
-3. **Scene-by-Scene Storyboard Cards**: Scene banner (`location_id`, `mood`, `summary`, axis/lighting notes) + one card per shot (`action_summary`, narration/dialogue with word rate, `image_prompt` positive/negative/composition, `video_prompt` motion/negative, `audio_cues`, `continuity`).
+3. **Scene-by-Scene Storyboard Cards — Full Prompt Cards Mandatory (No 1-Line Summaries)**: Scene banner (`location_id`, `mood`, `summary`, `axis_of_action`/lighting notes) + **one full card per shot** containing: `action_summary`, `narration`/`dialogue` with word rate, **verbatim** `image_prompt` (`positive`, `negative`, `composition_notes`, `reference_ids`), **verbatim** `video_prompt` (`motion_prompt`, `negative`), `audio_cues`, and `continuity` (`prop_states`, `wearable_states`, `screen_direction`, `next_shot_handoff`). Do **not** collapse shots into 1-line bullet summaries — reviewers must be able to audit prompt-to-script fidelity directly in `03_shots.md`.
 4. **Pre-Assembly Audit Footer**: Scene duration breakdown, entity coverage matrix (`char_*`, `loc_*`, `prop_*` → shots), validator output summary, approval prompt before Stage 4.
 
 ## 4. Complete Continuous Example (`03_shots.json` — `proj_demo_ep01`)

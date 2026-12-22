@@ -40,6 +40,7 @@ Because `#/$defs/character` sets `additionalProperties: false`, **do not** add c
 - Include the core render style from `style_bible.visual_style` (e.g., *cinematic photorealistic*, *3D animation*).
 - Keep background completely plain/neutral — never put the story location behind the reference character.
 - Do **not** put story action props in their hands (props are locked separately as `prop_*`).
+- Keep recurring wearable accessories consistent: lock always-worn items (e.g., backpack, glasses, cap) in `visual_description`/`appearance_tags` and on the sheet; leave situational items (e.g., helmet, gloves) off-sheet or declare them as `prop_*` and track their state explicitly in Stage 3 `wearable_states`.
 - Always include a `negative` prompt blocking `different people, inconsistent outfit, cropped head, cluttered background, text, watermark, deformed hands`.
 
 ## Example (continuous with `video-script-writer` sample `proj_demo_ep01`)

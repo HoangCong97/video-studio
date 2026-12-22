@@ -2,14 +2,14 @@
 /**
  * Zero-dependency validator for Stage 3 shot & prompt output (03_shots.json).
  * Usage:
- *   node validate_shots.mjs <03_shots.json> [--script <01_script.json>] [--characters <02_characters.json>] [--world <02_locations_props.json>]
+ *   node validate_shots.mjs <03_shots.json> [--script <01_script.json>] [--characters <02_characters.json>] [--world <02_locations_props.json>] [--storyboard <03_shots.md>]
  *
  * Validates:
  *   1. Root envelope (schema_version, stage: "03_shots", project_id, prompt_language, target_duration_sec, scenes[])
  *   2. Direct verbatim validation against data-contract/video-handoff.schema.json (#/$defs/scene & #/$defs/shot)
  *   3. Structural & ID integrity (unique IDs, sequential order, shot_id prefix matching scene_id, source_beat_id format)
  *   4. Cross-stage referential integrity (--script, --characters, --world) & split-aware dialogue/narration conservation
- *   5. Cinematography, timing & prompt quality warnings (duration drift, w/s overflow, monotony, static mismatch, ref sync, negatives)
+ *   5. Cinematography, timing, continuity, SFX sync, storyboard completeness & prompt quality warnings
  */
 
 import fs from "node:fs";
@@ -28,6 +28,8 @@ const PATTERNS = {
   beatId: /^sc_[0-9]{2,3}_bt_[0-9]{2,3}$/,
   staticConflict:
     /\b(handheld|pan\s+(left|right)|panning|dolly|tracking\s+shot|orbit|zoom\s+(in|out)|zooming|tilt\s+(up|down)|tilting|crane)\b/i,
+  bareHands: /\bbare\s+(hands?|fingers?|fingertips?)\b/i,
+  gloves: /\bgloves?\b|\bgloved\b/i,
 };
 
 const ALLOWED_ROOT_KEYS = new Set([
@@ -225,6 +227,7 @@ function parseArgs(argv) {
   let scriptFile = null;
   let charsFile = null;
   let worldFile = null;
+  let storyboardFile = null;
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
@@ -237,6 +240,9 @@ function parseArgs(argv) {
     } else if (arg === "--world") {
       if (i + 1 >= argv.length) throw new Error("Thiếu giá trị cho --world");
       worldFile = argv[++i];
+    } else if (arg === "--storyboard") {
+      if (i + 1 >= argv.length) throw new Error("Thiếu giá trị cho --storyboard");
+      storyboardFile = argv[++i];
     } else if (!arg.startsWith("--") && !targetFile) {
       targetFile = arg;
     } else {
@@ -244,7 +250,7 @@ function parseArgs(argv) {
     }
   }
 
-  return { targetFile, scriptFile, charsFile, worldFile };
+  return { targetFile, scriptFile, charsFile, worldFile, storyboardFile };
 }
 
 function checkSpeechConservation(scriptScene, shotScene, warnings) {
@@ -328,7 +334,35 @@ function checkSpeechConservation(scriptScene, shotScene, warnings) {
   }
 }
 
-function validateShotsDoc(doc, contractSchema, { scriptDoc, charsDoc, worldDoc }) {
+function checkStoryboardCompleteness(storyboardText, seenShotIds, doc, warnings) {
+  let missingIds = 0;
+  let missingPrompts = 0;
+  for (const sid of seenShotIds) {
+    if (!storyboardText.includes(sid)) {
+      missingIds++;
+      warnings.push(`Storyboard (.md): thiếu shot_id "${sid}"`);
+    }
+  }
+  for (const scene of doc.scenes ?? []) {
+    for (const shot of scene.shots ?? []) {
+      const imgPrefix = (shot.image_prompt?.positive ?? "").trim().slice(0, 48);
+      const vidPrefix = (shot.video_prompt?.motion_prompt ?? "").trim().slice(0, 40);
+      const hasImg = imgPrefix.length > 0 && storyboardText.includes(imgPrefix);
+      const hasVid = vidPrefix.length > 0 && storyboardText.includes(vidPrefix);
+      if (!hasImg || !hasVid) {
+        missingPrompts++;
+      }
+    }
+  }
+  if (missingPrompts > 0) {
+    warnings.push(
+      `Storyboard (.md): ${missingPrompts}/${seenShotIds.size} shot thiếu nội dung image_prompt/video_prompt nguyên văn (tránh rút gọn thành 1 dòng)`
+    );
+  }
+  return missingIds === 0 && missingPrompts === 0;
+}
+
+function validateShotsDoc(doc, contractSchema, { scriptDoc, charsDoc, worldDoc, storyboardText }) {
   const errors = [];
   const warnings = [];
 
@@ -495,6 +529,16 @@ function validateShotsDoc(doc, contractSchema, { scriptDoc, charsDoc, worldDoc }
       }
 
       if (!Array.isArray(scene.shots)) return;
+
+      if (
+        scene.shots.length >= 3 &&
+        (typeof scene.extensions?.axis_of_action !== "string" ||
+          scene.extensions.axis_of_action.trim().length === 0)
+      ) {
+        warnings.push(
+          `${sp}.extensions.axis_of_action: khuyến nghị khóa trục 180° (nhân vật + mốc không gian cố định) cho scene có ≥ 3 shot`
+        );
+      }
 
       scene.shots.forEach((shot, shIdx) => {
         const shp = `${sp}.shots[${shIdx}]`;
@@ -691,8 +735,36 @@ function validateShotsDoc(doc, contractSchema, { scriptDoc, charsDoc, worldDoc }
           );
         }
 
+        // Audio-visual bare-hand vs glove contradiction warning
+        const sfxText = Array.isArray(shot.audio_cues?.sfx)
+          ? shot.audio_cues.sfx.join(" ")
+          : "";
+        if (typeof imgPos === "string" && sfxText.length > 0) {
+          if (PATTERNS.bareHands.test(imgPos) && PATTERNS.gloves.test(sfxText)) {
+            warnings.push(
+              `${shp}: mâu thuẫn hình–âm (image_prompt ghi tay trần nhưng audio_cues.sfx có "glove/gloves")`
+            );
+          } else if (PATTERNS.gloves.test(imgPos) && PATTERNS.bareHands.test(sfxText)) {
+            warnings.push(
+              `${shp}: mâu thuẫn hình–âm (image_prompt ghi đeo găng tay nhưng audio_cues.sfx có tay trần)`
+            );
+          }
+        }
+
+        // Continuity block completeness warning
+        const cont = shot.extensions?.continuity;
+        if (!cont || !matchesType(cont, "object")) {
+          warnings.push(`${shp}.extensions.continuity: khuyến nghị khai báo đầy đủ metadata continuity`);
+        } else {
+          for (const key of ["screen_direction", "lighting_anchor", "next_shot_handoff"]) {
+            if (typeof cont[key] !== "string" || cont[key].trim().length === 0) {
+              warnings.push(`${shp}.extensions.continuity.${key}: nên ghi rõ để giữ nhất quán giữa các shot`);
+            }
+          }
+        }
+
         // Continuity transition warnings
-        const usePrev = shot.extensions?.continuity?.use_prev_last_frame === true;
+        const usePrev = cont?.use_prev_last_frame === true;
         if (usePrev && shot.video_prompt?.transition_in !== "none") {
           warnings.push(
             `${shp}: use_prev_last_frame=true nên đi kèm transition_in="none"`
@@ -741,6 +813,12 @@ function validateShotsDoc(doc, contractSchema, { scriptDoc, charsDoc, worldDoc }
     }
   }
 
+  // Optional storyboard (.md) completeness check
+  if (typeof storyboardText === "string") {
+    checkedLabels.push("storyboard");
+    checkStoryboardCompleteness(storyboardText, seenShotIds, doc, warnings);
+  }
+
   // Global duration drift warning
   const target =
     typeof scriptDoc?.project?.target_duration_sec === "number"
@@ -781,9 +859,9 @@ function main() {
     process.exit(1);
   }
 
-  if (!args.targetFile) {
+  if (args.targetFile === undefined || !args.targetFile) {
     console.error(
-      "Cách dùng: node validate_shots.mjs <03_shots.json> [--script <01_script.json>] [--characters <02_characters.json>] [--world <02_locations_props.json>]"
+      "Cách dùng: node validate_shots.mjs <03_shots.json> [--script <01_script.json>] [--characters <02_characters.json>] [--world <02_locations_props.json>] [--storyboard <03_shots.md>]"
     );
     process.exit(1);
   }
@@ -807,16 +885,25 @@ function main() {
   let scriptDoc = null;
   let charsDoc = null;
   let worldDoc = null;
+  let storyboardText = null;
   try {
     if (args.scriptFile) scriptDoc = loadJson(args.scriptFile);
     if (args.charsFile) charsDoc = loadJson(args.charsFile);
     if (args.worldFile) worldDoc = loadJson(args.worldFile);
+    if (args.storyboardFile) {
+      storyboardText = fs.readFileSync(path.resolve(process.cwd(), args.storyboardFile), "utf8");
+    }
   } catch (err) {
     console.error(`[FAIL] Không thể đọc file đối chiếu: ${err.message}`);
     process.exit(1);
   }
 
-  const result = validateShotsDoc(doc, contractSchema, { scriptDoc, charsDoc, worldDoc });
+  const result = validateShotsDoc(doc, contractSchema, {
+    scriptDoc,
+    charsDoc,
+    worldDoc,
+    storyboardText,
+  });
   if (result.ok) {
     const s = result.stats;
     const cross = s.checkedLabels.length > 0 ? ` | cross-checked: [${s.checkedLabels.join(", ")}]` : "";

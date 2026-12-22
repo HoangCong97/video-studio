@@ -33,12 +33,12 @@ Turns Stage 1 script beats (`01_script.json`) plus Stage 2 locked entities (`02_
 ### 2. Split `beats[]` into 4–8s `shots[]` using film grammar
 - Target **4–8s per shot** (`3–5s` for crisp inserts/reactions), **1 primary visual verb per shot**, and total duration within **±15%** of `project.target_duration_sec`.
 - **Mandatory split triggers**: beat > 8s, multi-verb action, ≥ 2 dialogue speakers, key prop reveal/interaction, or > 4 visible reference entities.
-- Apply scene coverage & spatial discipline from [shot-prompt-craft.md](./references/shot-prompt-craft.md): establishing shot first (or wide Shot 2 after cold-open hook), shot/reverse-shot + reaction, 180° axis & eyeline lock, 30° framing shift, no identical consecutive `(shot_size, camera_angle)` pair (except flipped `over_the_shoulder` + `eye_level`), and aspect-ratio framing calibration (`16:9`/`21:9` vs `9:16`/`4:5`).
+- Apply scene coverage & spatial discipline from [shot-prompt-craft.md](./references/shot-prompt-craft.md): establishing shot first (or wide Shot 2 after cold-open hook), shot/reverse-shot + reaction, 180° axis locking **both characters and fixed spatial landmarks** in `scene.extensions.axis_of_action`, **no foreign `loc_*` landmarks** inside mismatched scenes, `action_summary` aligned to the shot's exact `location_id` & Frame 0, 30° framing shift, no identical consecutive `(shot_size, camera_angle)` pair (except flipped `over_the_shoulder` + `eye_level`), and aspect-ratio framing calibration (`16:9`/`21:9` vs `9:16`/`4:5`).
 - Apply Vietnamese speech timing: **2.5–3.0 words/s** (`max_words ≈ floor((duration_sec - 0.5) * 2.8)`). Conserve every Stage 1 narration/dialogue line **exactly once** (split long narration cleanly on clause boundaries; set `narration: null` / `dialogue: []` on silent cutaways; avoid overlapping narration + dialogue inside the same shot).
 
 ### 3. Lock Cross-Shot Continuity
-- For every shot, track the 6 continuity locks (pose end→start, prop state/hand, lighting direction, 180° screen direction, progressive narrative deltas, and insert bridges for large pose jumps).
-- Store `source_beat_id` and `continuity` (`prev_shot_end_state`, `next_shot_handoff`, `screen_direction`, `lighting_anchor`, `prop_states`, `use_prev_last_frame`) strictly inside **`shot.extensions`** — never at top level of `shot` (`additionalProperties: false`).
+- For every shot, track the 6 continuity locks (pose/posture end→start, prop & transient `wearable_states` such as helmet/visor/gloves, lighting direction, 180° screen direction & fixed landmarks, progressive narrative deltas + audio-visual SFX sync, and insert bridges for large pose jumps).
+- Store `source_beat_id` and `continuity` (`prev_shot_end_state`, `next_shot_handoff`, `screen_direction`, `lighting_anchor`, `prop_states`, `wearable_states`, `use_prev_last_frame`) strictly inside **`shot.extensions`** — never at top level of `shot` (`additionalProperties: false`).
 - Set `use_prev_last_frame: false` for editorial cuts (default ~90%+); set `true` **only** for unbroken same-angle continuous extensions paired strictly with `transition_out: "none"` → `transition_in: "none"`.
 
 ### 4. Author Keyframe `image_prompt` (Frame-0 Stillness Only)
@@ -51,7 +51,7 @@ Turns Stage 1 script beats (`01_script.json`) plus Stage 2 locked entities (`02_
   6. Focal length & depth of field
   7. Verbatim `style_bible.visual_style`
 - Never put camera moves or temporal sequences (`then`, `begins to`) in `image_prompt.positive`. Never write `character sheet`, `turnaround`, or `studio background` in `positive`.
-- Populate `reference_ids` bijectively with **visible-in-Frame-0 entities only** in canonical order `[...visible_char_ids, loc_id?, ...visible_prop_ids]` (target 1–3, soft max 4).
+- Populate `reference_ids` bijectively with **visible-in-Frame-0 entities only** in canonical order `[...visible_char_ids, loc_id?, ...visible_prop_ids]` (target 1–3, soft max 4). **Reference-conflict rule**: if a partial-body/supernatural shot intentionally contradicts a locked `character_sheet` (e.g., floating trouser hems with no feet/slippers), omit that conflicting `char_*` from both `character_ids` and `reference_ids` so turnaround features do not bleed in.
 - Write 3-tier `image_prompt.negative` — **always** include turnaround-sheet leakage blockers (`character sheet, turnaround layout, split screen, multiple views, neutral gray studio background`) whenever any `character_sheet` ref is in `reference_ids`.
 
 ### 5. Author Motion `video_prompt` (Delta / Motion Only for I2V)
@@ -65,13 +65,13 @@ Turns Stage 1 script beats (`01_script.json`) plus Stage 2 locked entities (`02_
 
 ### 6. Write Stage 3 outputs
 Save both files under `cong-pro-max/outputs/<project_id>/step-3/`:
-1. **`03_shots.md`** — Vietnamese Director Storyboard following [shot-output-format.md](./references/shot-output-format.md) (Header & metadata table, Master Shot List & Pacing table, Scene-by-Scene shot cards, Pre-Assembly Audit footer).
+1. **`03_shots.md`** — Full Vietnamese Director Storyboard following [shot-output-format.md](./references/shot-output-format.md) (Header & metadata table, Master Shot List & Pacing table, **full per-shot cards with verbatim `image_prompt`, `video_prompt`, `audio_cues`, and `continuity` — never 1-line summaries**, and Pre-Assembly Audit footer).
 2. **`03_shots.json`** — Machine-readable JSON whose `scenes[]` and `scenes[].shots[]` conform verbatim to `#/$defs/scene` and `#/$defs/shot`.
 
 ### 7. Validate across all stages
 Run from workspace root:
 ```bash
-node cong-pro-max/skills/video-shot-prompt-director/scripts/validate_shots.mjs cong-pro-max/outputs/<project_id>/step-3/03_shots.json --script cong-pro-max/outputs/<project_id>/step-1/01_script.json --characters cong-pro-max/outputs/<project_id>/step-2/02_characters.json --world cong-pro-max/outputs/<project_id>/step-2/02_locations_props.json
+node cong-pro-max/skills/video-shot-prompt-director/scripts/validate_shots.mjs cong-pro-max/outputs/<project_id>/step-3/03_shots.json --script cong-pro-max/outputs/<project_id>/step-1/01_script.json --characters cong-pro-max/outputs/<project_id>/step-2/02_characters.json --world cong-pro-max/outputs/<project_id>/step-2/02_locations_props.json --storyboard cong-pro-max/outputs/<project_id>/step-3/03_shots.md
 ```
 Fix every `[ERROR]` and review every `[WARN]` until exit code `0` (`[PASS]`).
 

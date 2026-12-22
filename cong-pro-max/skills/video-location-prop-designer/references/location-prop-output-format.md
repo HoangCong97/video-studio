@@ -43,6 +43,7 @@ Both `#/$defs/location` and `#/$defs/prop` enforce `additionalProperties: false`
 ### Locations (avoid character leakage into backgrounds)
 - Always frame as a **wide establishing shot** showing clear spatial depth and recurring landmarks.
 - Always keep the scene **empty** (no people, no silhouettes, no crowds).
+- **No Hero-Prop Baking**: never draw an object that exists separately in `props[]` inside the location reference image (keep tables, altars, and shoulders bare, and block those hero props in `negative`) so combining `loc_*` + `prop_*` references in Stage 3 never spawns duplicate objects.
 - Match `style_bible.visual_style`, `color_palette`, and `lighting` directly so Stage 3 keyframes drop characters in seamlessly.
 
 ### Props (avoid hand/background contamination)

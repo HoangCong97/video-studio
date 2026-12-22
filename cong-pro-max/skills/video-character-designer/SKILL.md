@@ -39,6 +39,7 @@ Reads the Stage 1 script (`01_script.json`) and produces a **human-reviewable Ch
 
 ### 4. Design locked visual profiles & reference prompts for new characters
 - **`visual_description`** (in script language, default Vietnamese): lock concrete, repeatable anchors — age, ethnicity, build, facial features, hair length/part/color, signature outfit with fabric and color, footwear/accessories. Avoid vague words like *"đẹp"* or *"thời trang"*.
+- **Wearable accessories lock**: for any recurring wearable accessory used across scenes (helmet/visor, gloves, glasses, scarf, backpack), either lock it explicitly in `visual_description`/`appearance_tags` and on the sheet, or keep it off-sheet / delegated to `props[]` so Stage 3 never invents or drops wearables inconsistently between shots.
 - **`appearance_tags`** (4–8 concise English phrases): reusable visual tags for Stage 3 shot prompts (e.g., `"vietnamese man 27yo"`, `"short black hair"`, `"dark navy bomber jacket"`).
 - **`reference_image_prompt`** (in `project.prompt_language`, default `"en"`):
   - Choose `view_type`: `"character_sheet"` (default for `protagonist` / `supporting` / `antagonist`: front, three-quarter, and side turnaround), `"full_body"` (outfit-focused `extra`), or `"portrait"` (close-up only / `narrator`).
