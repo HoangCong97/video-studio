@@ -40,14 +40,25 @@
         "flow_voice_name": "Charon"
       },
       "extensions": {
-        "from_series_bible": false
+        "from_series_bible": false,
+        "wearable_policy": {
+          "always_worn": [
+            "dark navy zip-up nylon windbreaker",
+            "heather-gray crew-neck t-shirt",
+            "dark charcoal slim jeans",
+            "worn slate-gray running sneakers",
+            "plain matte-black fabric backpack"
+          ],
+          "hands": "bare hands (no gloves) in all scenes",
+          "helmet": "matte-black open-face commuter helmet (no visor) — worn strapped in sc_01 and sc_03; unclipped and held in sc_02; held in hand or resting on motorbike in sc_04"
+        }
       }
     },
     {
       "id": "char_ba_lao",
       "name": "Bà Lão Quán Trà",
       "role": "supporting",
-      "visual_description": "Bà lão người Việt khoảng 70 tuổi, dáng nhỏ gầy khẳng khiu (~1m52), gương mặt tái nhợt nhiều nếp nhăn sâu, mái tóc bạc búi chặt gọn gàng sau gáy cài trâm gỗ sẫm, đôi mắt đen sâu thẳm nghiêm nghị ít chớp và đôi môi mỏng khép kín hơi trầm tĩnh. Mặc áo bà ba truyền thống tay dài màu nâu gụ cũ sờn cài nút dọc phía trước, quần lụa đen ống rộng rủ dài chấm gót và đôi dép vải tối màu cũ.",
+      "visual_description": "Bà lão người Việt khoảng 70 tuổi, dáng nhỏ gầy khẳng khiu (~1m52), gương mặt tái nhợt nhiều nếp nhăn sâu, mái tóc bạc búi chặt gọn gàng sau gáy cài trâm gỗ sẫm, đôi mắt đen sâu thẳm nghiêm nghị ít chớp và đôi môi mỏng khép kín hơi trầm tĩnh. Mặc áo bà ba truyền thống tay dài màu nâu gụ cũ sờn cài nút dọc phía trước, quần lụa đen ống rộng rủ dài chấm mắt cá và đôi dép vải tối màu cũ (nền sheet trung tính đứng chân chạm đất tự nhiên; cảnh ống quần lơ lửng không chân ở sc_02_sh_08 phải bỏ char_ba_lao khỏi reference_ids).",
       "appearance_tags": [
         "elderly vietnamese woman 70yo",
         "gaunt petite frame",
@@ -71,7 +82,16 @@
         "flow_voice_name": "Gacrux"
       },
       "extensions": {
-        "from_series_bible": false
+        "from_series_bible": false,
+        "wearable_policy": {
+          "always_worn": [
+            "dark carved wooden hairpin securing tight silver bun",
+            "faded dark mahogany-brown traditional ao ba ba",
+            "loose black silk trousers reaching ankles"
+          ],
+          "hands": "bare pale weathered hands (no gloves or rings)",
+          "footwear_note": "Neutral sheet wears simple dark cloth slippers grounded on studio floor. For supernatural no-feet floating-hem shots (e.g., sc_02_sh_08), omit char_ba_lao from character_ids and reference_ids so turnaround footwear never bleeds in."
+        }
       }
     },
     {
@@ -102,7 +122,16 @@
         "flow_voice_name": "Algenib"
       },
       "extensions": {
-        "from_series_bible": false
+        "from_series_bible": false,
+        "wearable_policy": {
+          "always_worn": [
+            "faded khaki-brown cotton baseball cap",
+            "worn brown-and-beige plaid collared long-sleeve shirt",
+            "dark slate-gray work trousers",
+            "dusty dark low rubber sandals"
+          ],
+          "hands": "bare hands (no gloves or farm tools)"
+        }
       }
     }
   ]

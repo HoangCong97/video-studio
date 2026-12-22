@@ -13,7 +13,12 @@
 | `char_ba_lao` | Bà Lão Quán Trà | `supporting` | `character_sheet` | `Gacrux` | Tạo mới |
 | `char_ong_tu` | Ông Tư | `supporting` | `character_sheet` | `Algenib` | Tạo mới |
 
-> **Lưu ý:** Ảnh tham chiếu nhân vật luôn đặt trên nền studio xám sáng trung tính, đủ sáng, không cầm đạo cụ và không áp hiệu ứng bóng tối/ma mị. Các hiệu ứng rợn người (ống quần lơ lửng, ánh đèn dầu hắt ngược, bóng lệch dáng) sẽ được dàn dựng riêng ở Bước 3 (`03_shots`).
+> **Lưu ý:** Ảnh tham chiếu nhân vật luôn đặt trên nền studio xám sáng trung tính, đủ sáng, không cầm đạo cụ và không áp hiệu ứng bóng tối/ma mị. Mọi quy tắc phụ kiện mặc lặp lại (`wearable_policy`) đã được khóa ngay trong `extensions` của từng nhân vật để Bước 3 không bị nhảy trạng thái mũ/găng tay giữa các cảnh.
+
+## Chính sách phụ kiện khóa cứng (`wearable_policy`)
+- **`char_nam`:** Luôn đeo ba lô đen; **tay trần không găng** ở toàn bộ 4 cảnh; dùng **mũ bảo hiểm nửa đầu đen mờ (không kính chắn gió)** để tránh lỗi nhảy đóng/mở kính — đội có quai ở `sc_01` và `sc_03`, tháo ôm/giữ tay ở `sc_02`, cầm tay/để trên xe ở `sc_04`.
+- **`char_ba_lao`:** Áo bà ba nâu gụ, quần lụa đen rủ dài chấm mắt cá, trâm gỗ cài búi tóc bạc, tay trần. Ảnh ref giữ dép vải chạm đất bình thường — **riêng shot kinh dị ống quần lơ lửng không chân (`sc_02_sh_08`) bắt buộc bỏ `char_ba_lao` khỏi `character_ids` và `reference_ids`** để tránh AI kéo nhầm dép từ sheet vào.
+- **`char_ong_tu`:** Luôn đội mũ lưỡi trai kaki nâu bạc màu, tay trần không cầm nông cụ.
 
 ---
 
@@ -30,7 +35,7 @@
 
 ## `char_ba_lao` — Bà Lão Quán Trà (`supporting`)
 
-- **Mô tả ngoại hình khóa cứng:** Bà lão người Việt khoảng 70 tuổi, dáng nhỏ gầy khẳng khiu (~1m52), gương mặt tái nhợt nhiều nếp nhăn sâu, mái tóc bạc búi chặt gọn gàng sau gáy cài trâm gỗ sẫm, đôi mắt đen sâu thẳm nghiêm nghị ít chớp và đôi môi mỏng khép kín hơi trầm tĩnh. Mặc áo bà ba truyền thống tay dài màu nâu gụ cũ sờn cài nút dọc phía trước, quần lụa đen ống rộng rủ dài chấm gót và đôi dép vải tối màu cũ.
+- **Mô tả ngoại hình khóa cứng:** Bà lão người Việt khoảng 70 tuổi, dáng nhỏ gầy khẳng khiu (~1m52), gương mặt tái nhợt nhiều nếp nhăn sâu, mái tóc bạc búi chặt gọn gàng sau gáy cài trâm gỗ sẫm, đôi mắt đen sâu thẳm nghiêm nghị ít chớp và đôi môi mỏng khép kín hơi trầm tĩnh. Mặc áo bà ba truyền thống tay dài màu nâu gụ cũ sờn cài nút dọc phía trước, quần lụa đen ống rộng rủ dài chấm mắt cá và đôi dép vải tối màu cũ (nền sheet đứng chân chạm đất; cảnh `sc_02_sh_08` bỏ `char_ba_lao` khỏi `reference_ids`).
 - **Appearance Tags:** `elderly vietnamese woman 70yo`, `gaunt petite frame`, `tight silver hair bun with wooden pin`, `pale weathered wrinkled face`, `deep-set dark unblinking eyes`, `faded dark brown traditional ao ba ba`, `loose black silk trousers`
 - **Voice Profile:** Nữ | `65-75` | `icy slow, softly raspy, hauntingly hollow whisper` | `vi-VN` | `flow_voice_name: Gacrux`
 - **Reference Image Prompt (`character_sheet`):**
