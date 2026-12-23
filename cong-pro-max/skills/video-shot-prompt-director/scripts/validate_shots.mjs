@@ -30,6 +30,10 @@ const PATTERNS = {
     /\b(handheld|pan\s+(left|right)|panning|dolly|tracking\s+shot|orbit|zoom\s+(in|out)|zooming|tilt\s+(up|down)|tilting|crane)\b/i,
   bareHands: /\bbare\s+(hands?|fingers?|fingertips?)\b/i,
   gloves: /\bgloves?\b|\bgloved\b/i,
+  dirLTR: /\bleft-to-right\b/i,
+  dirRTL: /\bright-to-left\b/i,
+  anyDirCue:
+    /\b(left-to-right|right-to-left|screen-left|screen-right|facing\s+(left|right)|looking\s+(left|right)|toward\s+(the\s+)?(left|right)|lower-left|lower-right|upper-left|upper-right)\b/i,
 };
 
 const ALLOWED_ROOT_KEYS = new Set([
@@ -733,6 +737,23 @@ function validateShotsDoc(doc, contractSchema, { scriptDoc, charsDoc, worldDoc, 
           warnings.push(
             `${shp}.video_prompt: camera_movement="static" nhưng motion_prompt chứa từ khóa chuyển động camera`
           );
+        }
+
+        // Image-to-video lateral screen-direction sync check
+        if (typeof vidPos === "string" && typeof imgPos === "string") {
+          const vidLTR = PATTERNS.dirLTR.test(vidPos);
+          const vidRTL = PATTERNS.dirRTL.test(vidPos);
+          const imgLTR = PATTERNS.dirLTR.test(imgPos);
+          const imgRTL = PATTERNS.dirRTL.test(imgPos);
+          if ((vidLTR && imgRTL && !imgLTR) || (vidRTL && imgLTR && !imgRTL)) {
+            warnings.push(
+              `${shp}: mâu thuẫn hướng di chuyển giữa image_prompt.positive và video_prompt.motion_prompt (left-to-right vs right-to-left)`
+            );
+          } else if ((vidLTR || vidRTL) && !PATTERNS.anyDirCue.test(imgPos)) {
+            warnings.push(
+              `${shp}.image_prompt.positive: thiếu ghi chú hướng/vị trí khung hình trực tiếp (video_prompt có left-to-right/right-to-left — đừng chỉ ghi trong composition_notes)`
+            );
+          }
         }
 
         // Audio-visual bare-hand vs glove contradiction warning

@@ -51,13 +51,14 @@ Turns Stage 1 script beats (`01_script.json`) plus Stage 2 locked entities (`02_
   6. Focal length & depth of field
   7. Verbatim `style_bible.visual_style`
 - Never put camera moves or temporal sequences (`then`, `begins to`) in `image_prompt.positive`. Never write `character sheet`, `turnaround`, or `studio background` in `positive`.
+- **Explicit In-Prompt Direction**: Embed frame placement & facing/travel direction (e.g., `positioned on screen-left riding left-to-right facing screen-right`) directly inside **`image_prompt.positive`** — never hide it only in `composition_notes`.
 - Populate `reference_ids` bijectively with **visible-in-Frame-0 entities only** in canonical order `[...visible_char_ids, loc_id?, ...visible_prop_ids]` (target 1–3, soft max 4). **Reference-conflict rule**: if a partial-body/supernatural shot intentionally contradicts a locked `character_sheet` (e.g., floating trouser hems with no feet/slippers), omit that conflicting `char_*` from both `character_ids` and `reference_ids` so turnaround features do not bleed in.
 - Write 3-tier `image_prompt.negative` — **always** include turnaround-sheet leakage blockers (`character sheet, turnaround layout, split screen, multiple views, neutral gray studio background`) whenever any `character_sheet` ref is in `reference_ids`.
 
 ### 5. Author Motion `video_prompt` (Delta / Motion Only for I2V)
 - Follow the **5-clause formula** in [shot-prompt-craft.md](./references/shot-prompt-craft.md) (35–75 English words):
   1. Camera motion & pace matching `camera_movement` enum **1:1** (e.g., never write `"handheld"` or `"pan"` when `camera_movement` is `"static"`)
-  2. One primary subject action with direction and quality
+  2. One primary subject action with **explicit screen-space direction (`left-to-right` / `right-to-left` / `screen-left` / `screen-right`) synced 1:1 with `image_prompt.positive` and chained across Shot N → N+1 and Scene N → N+1**
   3. Secondary subject / prop physics
   4. Environmental micro-physics (rain, mist, steam, blink, breath)
   5. 0.5–1s end-state settle
