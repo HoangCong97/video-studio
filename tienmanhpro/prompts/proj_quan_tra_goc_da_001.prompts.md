@@ -53,19 +53,19 @@ Wide establishing photograph of an empty narrow rural mountain asphalt road in n
 
 **Negative**
 ```
-people, pedestrians, silhouettes, motorbikes, cars, trucks, streetlights, modern buildings, bright daylight, clear sky, distorted perspective, text, watermark, blurry
+people, pedestrians, silhouettes, motorbikes, cars, trucks, streetlights, modern buildings, banyan tree, tea stall, oil lamp, shrine, bright daylight, clear sky, distorted perspective, text, watermark, blurry
 ```
 
 ### Quán trà đèn dầu dưới gốc đa cổ thụ — `loc_banyan_tea_stall`
 
 **Positive**
 ```
-Wide establishing photograph of an empty rustic weathered bamboo-and-thatch roadside tea stall tucked directly beneath the massive twisted gnarled trunk and distinctive archway curtain of hanging aerial roots of an ancient Vietnamese banyan tree beside a damp dirt shoulder at midnight, rough woven-bamboo walls stained with damp moss, inside sits one worn low bamboo table, two rough bamboo stools, a dark soot-stained clay teapot, and a single dim flickering amber oil lamp casting harsh upward light and long crooked shadows against the bamboo walls, surrounded by thick sickly cold midnight-blue and damp teal fog, cinematic photorealistic Vietnamese folklore psychological horror aesthetic, subtle 35mm film grain, deep eerie atmosphere
+Wide establishing photograph of an empty rustic weathered bamboo-and-thatch roadside tea stall tucked directly beneath the massive twisted gnarled trunk and distinctive archway curtain of hanging aerial roots of an ancient Vietnamese banyan tree beside a damp bare dirt shoulder at midnight, rough woven-bamboo walls stained with damp moss, inside sits one worn low bamboo table with a completely bare empty tabletop, two rough bamboo stools, and a dark soot-stained clay teapot tucked back on a side bamboo shelf, dim ambient low-key warm amber bounce light softly grazing the interior bamboo walls against thick sickly cold midnight-blue and damp teal fog crowding outside, cinematic photorealistic Vietnamese folklore psychological horror aesthetic, subtle 35mm film grain, deep eerie atmosphere
 ```
 
 **Negative**
 ```
-people, old woman, characters, silhouettes, motorbike, crowds, bright modern lighting, neon signs, clean new cafe, daytime, text, watermark, blurry
+people, old woman, characters, silhouettes, motorbike, crowds, oil lamp, lantern, teacup, porcelain cup, tea cups on table, bright modern lighting, neon signs, clean new cafe, daytime, text, watermark, blurry
 ```
 
 ### Khúc cua tay áo phía trước gốc đa — `loc_foggy_curve_night`
@@ -77,19 +77,19 @@ Wide establishing photograph of an empty sharp blind hairpin curve on a steep da
 
 **Negative**
 ```
-people, characters, trucks, cars, motorbikes, headlights, daytime sky, clean new highway, bright modern signs, distorted perspective, text, watermark, blurry
+people, characters, trucks, cars, motorbikes, headlights, banyan tree, tea stall, shrine, oil lamp, daytime sky, clean new highway, bright modern signs, distorted perspective, text, watermark, blurry
 ```
 
 ### Ngôi miếu hoang dưới gốc đa lúc rạng sáng — `loc_banyan_shrine_dawn`
 
 **Positive**
 ```
-Wide establishing photograph of an empty damp roadside beneath the exact same massive ancient Vietnamese banyan tree with a twisted gnarled trunk and distinctive archway curtain of hanging aerial roots, now in bleak ash-gray pale dawn light with clinging low mist, the bamboo tea stall completely gone, revealing nestled deep inside the dark shadowed root hollow a small weathered crumbling brick roadside spirit shrine heavily overgrown with damp dark-green moss, a low mossy stone altar slab in front holding an aged ceramic incense bowl heaped with pale gray ash and three burned-down incense stubs, oppressive melancholy stillness, diffused cold dawn haze, cinematic photorealistic Vietnamese folklore psychological horror aesthetic, subtle 35mm film grain, crisp architectural continuity
+Wide establishing photograph of an empty damp roadside beneath the exact same massive ancient Vietnamese banyan tree with a twisted gnarled trunk and distinctive archway curtain of hanging aerial roots, now in bleak ash-gray pale dawn light with clinging low mist, the bamboo tea stall completely gone, revealing nestled deep inside the dark shadowed root hollow a small weathered crumbling brick roadside spirit shrine heavily overgrown with damp dark-green moss featuring an empty dark shadowed recessed inner niche, a bare empty low mossy stone altar slab in front holding only an aged ceramic incense bowl heaped with pale gray ash and three burned-down incense stubs, oppressive melancholy stillness, diffused cold dawn haze, cinematic photorealistic Vietnamese folklore psychological horror aesthetic, subtle 35mm film grain, crisp architectural continuity
 ```
 
 **Negative**
 ```
-people, characters, silhouettes, bamboo tea stall, tea table, bright warm sunshine, blue sky, newly painted modern temple, motorbike, flowers clutter, text, watermark, blurry
+people, characters, silhouettes, bamboo tea stall, tea table, teacup, ceramic cup, wooden picture frame, portrait photo, oil lamp, motorbike, bright warm sunshine, blue sky, newly painted modern temple, flowers clutter, text, watermark, blurry
 ```
 
 ## 3. Đạo cụ
@@ -154,22 +154,22 @@ hands, fingers, shrine, incense sticks, smoke, altar, flowers, candles, gore, mo
 
 **Image prompt**
 ```
-Wide shot at eye level of Nam, a 27-year-old Vietnamese man wearing a dark navy nylon windbreaker, black fabric backpack, dark charcoal jeans, and a dark matte commuter helmet with visor down, riding an older matte-black and dull-silver Vietnamese underbone motorbike along an empty narrow rural mountain asphalt road in northern Vietnam at 2 AM, dim yellowed halogen headlight cutting weakly into thick white and cold midnight-blue mist flanked by dense overhanging dark bamboo groves and wet wild grass, oppressive wet shadows and cold blue ambient light clinging to his jacket and wet asphalt, 35mm anamorphic lens with deep atmospheric perspective, cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture
+Wide shot at eye level of Nam, a 27-year-old Vietnamese man wearing a dark navy nylon windbreaker, black fabric backpack, dark charcoal jeans, worn slate-gray running sneakers, and a matte-black open-face commuter helmet with no visor, bare hands gripping the handlebars, riding an older matte-black and dull-silver Vietnamese underbone motorbike along an empty narrow rural mountain asphalt road in northern Vietnam at 2 AM, dim yellowed halogen headlight cutting weakly into thick white and cold midnight-blue mist flanked by dense overhanging dark bamboo groves and wet wild grass, oppressive wet shadows and cold blue ambient light clinging to his jacket and damp asphalt, 35mm anamorphic lens with deep atmospheric perspective, cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture
 ```
 
 **Image negative**
 ```
-character sheet, turnaround layout, split screen, multiple views, neutral gray studio background, streetlights, other vehicles, crowds, modern sportbike, bright daylight, readable license plate, deformed hands, extra limbs, text, subtitle, watermark, logo, blurry
+character sheet, turnaround layout, split screen, multiple views, neutral gray studio background, gloves, helmet visor, full-face helmet, streetlights, other vehicles, crowds, modern sportbike, banyan tree, tea stall, bright daylight, readable license plate, deformed hands, extra limbs, text, subtitle, watermark, logo, blurry
 ```
 
 **Video prompt**
 ```
-Smooth forward tracking alongside Nam as he steers steadily left-to-right through the dense fog. The motorbike wheels kick up faint wet mist spray while the weak yellow headlight beam cuts shallow layers of drifting white haze. Overhanging bamboo tips sway subtly in the cold wind; Nam keeps a rigid forward posture with a slight shiver in his shoulders as the shot settles steadily forward.
+Smooth forward tracking alongside Nam as he steers steadily left-to-right through the dense fog. The motorbike wheels kick up faint wet mist spray while the weak yellow headlight beam cuts shallow layers of drifting white haze. Overhanging bamboo tips sway subtly in the cold wind; Nam keeps a rigid forward posture with his bare knuckles tense on the grips as the shot settles steadily forward.
 ```
 
 **Video negative**
 ```
-morphing face, identity drift, warping motorbike wheels, flickering headlight exposure, background smearing, bending bamboo, violent camera shake, temporal jitter, unnatural speed
+morphing face, identity drift, warping motorbike wheels, flickering headlight exposure, gloves appearing, helmet visor appearing, background smearing, bending bamboo, violent camera shake, temporal jitter, unnatural speed
 ```
 
 **Thoại/lời dẫn:** Lời dẫn (char_nam): Hai giờ sáng, con đường đèo chìm trong sương lạnh, vắng đến mức nghe rõ tiếng tim đập.
@@ -182,22 +182,22 @@ morphing face, identity drift, warping motorbike wheels, flickering headlight ex
 
 **Image prompt**
 ```
-Eye-level close-up of the round slightly hazy side mirror on the handlebar of an older matte-black and dull-silver Vietnamese underbone motorbike, Nam's dark navy nylon windbreaker cuff and gloved hand gripping the handlebar in the soft foreground edge, the damp foggy glass mirror reflecting an empty dark asphalt lane behind where a faint pale hunched human silhouette stands motionless in thick white mist beside dark bamboo shadows, cold midnight-blue ambient haze mixed with a faint amber taillight reflection inside the mirror rim, 85mm anamorphic lens with shallow depth of field isolating the mirror surface, cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture
+Eye-level close-up of the round slightly hazy side mirror on the left handlebar of an older matte-black and dull-silver Vietnamese underbone motorbike, Nam's dark navy nylon windbreaker cuff and bare cold hand gripping the rubber handlebar in the soft foreground edge, the damp foggy glass mirror reflecting an empty dark asphalt lane behind where a faint pale hunched human silhouette stands motionless in thick white mist beside dark bamboo shadows, cold midnight-blue ambient haze mixed with a faint red taillight reflection inside the mirror rim, 85mm anamorphic lens with shallow depth of field isolating the mirror surface, cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture
 ```
 
 **Image negative**
 ```
-character sheet, turnaround layout, split screen, multiple views, neutral gray studio background, clear monster face, gore, blood, bright daylight, streetlights, sharp clear portrait in mirror, extra fingers, deformed hand, text, subtitle, watermark, logo, blurry
+character sheet, turnaround layout, split screen, multiple views, neutral gray studio background, gloves, clear monster face, gore, blood, bright daylight, streetlights, sharp clear portrait in mirror, extra fingers, deformed hand, text, subtitle, watermark, logo, blurry
 ```
 
 **Video prompt**
 ```
-Locked-off static camera. The round mirror vibrates faintly with the running engine as cold mist drifts across the reflected road. For a brief uncanny moment, the pale hunched silhouette remains dead still while fog curls over its shoulders, and Nam's hand stiffens slightly on the rubber grip before holding breathless.
+Locked-off static camera. The round mirror vibrates faintly with the running engine as cold mist drifts across the reflected road. For a brief uncanny moment, the pale hunched silhouette remains dead still while fog curls over its shoulders, and Nam's bare fingers stiffen slightly on the rubber grip before holding breathless.
 ```
 
 **Video negative**
 ```
-morphing mirror shape, warping hand, extra fingers appearing, flickering exposure, monster lunging, temporal jitter, sudden camera jump
+morphing mirror shape, warping hand, gloves appearing, extra fingers appearing, flickering exposure, monster lunging, temporal jitter, sudden camera jump
 ```
 
 **Thoại/lời dẫn:** Lời dẫn (char_nam): Trong gương chiếu hậu, thoáng có bóng người đứng bên vệ đường...
@@ -210,12 +210,12 @@ morphing mirror shape, warping hand, extra fingers appearing, flickering exposur
 
 **Image prompt**
 ```
-High-angle over-the-shoulder shot past the dark navy nylon windbreaker shoulder, black fabric backpack strap, and helmeted side profile of Nam (27-year-old Vietnamese man, tense watchful gaze) sitting astride the older matte-black and dull-silver motorbike looking sharply back down an empty narrow rural asphalt road swallowed by thick midnight-blue and white fog between dark bamboo groves, zero people or silhouettes anywhere on the wet glossy pavement, cold blue atmospheric night lighting highlighting damp mist on his jacket and subtle dim red glow on the rear fender, 35mm anamorphic lens with shallow foreground blur and deep misty road behind, cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture
+High-angle over-the-shoulder shot past the dark navy nylon windbreaker shoulder, black fabric backpack strap, and side profile of Nam (27-year-old Vietnamese man, tense watchful gaze, wearing the matte-black open-face commuter helmet with no visor) sitting astride the older matte-black and dull-silver motorbike looking sharply back down an empty narrow rural asphalt road swallowed by thick midnight-blue and white fog between dark bamboo groves, zero people or silhouettes anywhere on the wet glossy pavement, cold blue atmospheric night lighting highlighting damp mist on his jacket and subtle dim red glow on the rear fender, 35mm anamorphic lens with shallow foreground blur and deep misty road behind, cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture
 ```
 
 **Image negative**
 ```
-character sheet, turnaround layout, split screen, multiple views, neutral gray studio background, ghostly figure, extra person, cars, streetlights, bright daylight, cheerful expression, text, subtitle, watermark, logo, blurry
+character sheet, turnaround layout, split screen, multiple views, neutral gray studio background, helmet visor, full-face helmet, ghostly figure, extra person, cars, streetlights, banyan tree, bright daylight, cheerful expression, text, subtitle, watermark, logo, blurry
 ```
 
 **Video prompt**
@@ -225,7 +225,7 @@ Gentle steady pan right following Nam's swift glance back over his shoulder acro
 
 **Video negative**
 ```
-phantom person popping into frame, morphing helmet, warping road edges, background smearing, violent camera shake, temporal jitter
+phantom person popping into frame, morphing helmet, helmet visor appearing, warping road edges, background smearing, violent camera shake, temporal jitter
 ```
 
 **Thoại/lời dẫn:** Lời dẫn (char_nam): ...quay lại thì trống không.
@@ -238,78 +238,78 @@ phantom person popping into frame, morphing helmet, warping road edges, backgrou
 
 **Image prompt**
 ```
-Low-angle medium shot of Nam (27-year-old Vietnamese man, angular tired face, short tousled black hair visible beneath his lifted helmet visor, dark navy nylon windbreaker over heather-gray crew-neck t-shirt, dark charcoal jeans, black fabric backpack) planted with both feet straddling the dead older matte-black and dull-silver motorbike at the damp grassy edge of the misty night road, one gloved hand gripping the starter switch and the other bracing the handlebar, thick cold mist swirling around dark bamboo groves behind, the motorbike's weak yellowed halogen headlight flickering on its last faint glow against heavy blue-black night shadows, pale cold ambient rim light across his tense chilled face, 50mm anamorphic lens with shallow depth of field, cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture
+Low-angle medium shot of Nam (27-year-old Vietnamese man, angular tired face, short tousled black hair peeking beneath a matte-black open-face commuter helmet with no visor, dark navy nylon windbreaker over heather-gray crew-neck t-shirt, dark charcoal jeans, black fabric backpack) planted with both sneakers flat on the damp grassy edge straddling the stalling older matte-black and dull-silver motorbike beside dark bamboo groves at night, bare right hand pressing the handlebar starter switch and bare left hand bracing the grip, the weak yellowed halogen headlight flickering on its last faint glow against heavy cold blue-black night shadows, thick cold mist swirling around his knees, pale cold ambient rim light across his chilled tense face, 50mm anamorphic lens with shallow depth of field, cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture
 ```
 
 **Image negative**
 ```
-character sheet, turnaround layout, split screen, multiple views, neutral gray studio background, bright headlights, streetlights, crowds, warm sunny colors, relaxed smile, deformed hands, extra fingers, text, subtitle, watermark, logo, blurry
+character sheet, turnaround layout, split screen, multiple views, neutral gray studio background, gloves, helmet visor, full-face helmet, bright headlights, streetlights, banyan tree, tea stall, crowds, warm sunny colors, relaxed smile, deformed hands, extra fingers, text, subtitle, watermark, logo, blurry
 ```
 
 **Video prompt**
 ```
-Subtle organic handheld breathing framing Nam as the motorbike sputters once and the faint headlight blinks twice before snapping completely dark. Nam glances anxiously down at the switches, presses the starter button repeatedly to no effect, shivers visibly with white breath puffing into the cold air, and mutters nervously with subtle natural lip movement before lowering his shoulders in dread.
+Subtle organic handheld breathing framing Nam as the motorbike sputters once and the faint headlight blinks twice before snapping completely dark. Nam glances anxiously down at the switches, presses the starter button repeatedly with his bare thumb to no effect, shivers visibly with white breath puffing into the cold air, and mutters nervously with subtle natural lip movement before lowering his shoulders in dread.
 ```
 
 **Video negative**
 ```
-distorted lip movement, hallucinated subtitles, morphing face, identity drift, warping fingers, sudden strobe lighting, violent camera shake, temporal jitter
+distorted lip movement, hallucinated subtitles, morphing face, identity drift, gloves appearing, helmet visor appearing, warping fingers, sudden strobe lighting, violent camera shake, temporal jitter
 ```
 
 **Thoại/lời dẫn:** char_nam: Gì vậy trời... sao tự nhiên lạnh buốt thế này?
 
 #### `sc_01_sh_05` (7s)
 
-*Gió bỗng rít ngược qua tán cây đa cổ thụ rủ đầy rễ khô; sâu giữa màn tối đặc quánh phía dưới gốc cây, một ngọn đèn dầu vàng đục đột ngột sáng lên chập chờn.*
+*Nam xuống xe nhìn dọc màn sương dày đặc trên con đường đèo rợp tre; gió bỗng rít lạnh qua vòm cây mờ phía xa, nơi một đốm sáng vàng đục nhỏ bất ngờ le lói xuyên qua màn sương.*
 
-Ảnh tham chiếu cần đính kèm: `char_nam`, `loc_misty_road_night`, `prop_old_motorbike`, `prop_oil_lamp`
+Ảnh tham chiếu cần đính kèm: `char_nam`, `loc_misty_road_night`, `prop_old_motorbike`
 
 **Image prompt**
 ```
-Eye-level medium-wide shot framing Nam (27-year-old Vietnamese man, short tousled black hair under open-visor dark helmet, dark navy nylon windbreaker, dark charcoal jeans, black fabric backpack) standing rigidly beside the stalled dark-and-silver motorbike in the left foreground, staring down the dark fog-choked rural road where, beneath the distant massive twisted gnarled roots of a shadowy banyan tree partly veiled in thick midnight-blue mist, a tiny vintage ceramic oil lamp with soot-darkened glass chimney glows weakly with a sickly amber flame, stark color contrast between oppressive cold blue fog wrapping Nam and the isolated flickering amber speck deep ahead, 35mm anamorphic lens with deep focus falloff, cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture
+Eye-level medium-wide shot framing Nam (27-year-old Vietnamese man, angular tired face, matte-black open-face commuter helmet with no visor, dark navy nylon windbreaker, dark charcoal jeans, worn slate-gray running sneakers, black fabric backpack) standing rigidly with bare hands resting on the handlebar of the stalled dark-and-silver motorbike at the damp left edge of the narrow misty rural road bordered by dense dark bamboo groves at midnight, staring straight ahead toward a tiny distant pinprick of sickly flickering amber glow barely penetrating thick white and cold midnight-blue mist deep down the shadowed roadside bend far ahead, stark cold blue fog wrapping Nam against that isolated speck of dim warm light, 35mm anamorphic lens with deep focus falloff, cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture
 ```
 
 **Image negative**
 ```
-character sheet, turnaround layout, split screen, multiple views, neutral gray studio background, bright warm campfires, streetlights, visible old woman, crowds, glowing motorbike headlight, daylight, text, subtitle, watermark, logo, blurry
+character sheet, turnaround layout, split screen, multiple views, neutral gray studio background, gloves, helmet visor, close-up banyan tree, tea stall interior, oversized oil lamp, bright campfires, streetlights, visible old woman, crowds, glowing motorbike headlight, daylight, text, subtitle, watermark, logo, blurry
 ```
 
 **Video prompt**
 ```
-Slow smooth dolly in past Nam's shoulder toward the distant tree line. A sudden cold gust sweeps dark hanging banyan roots and whips wisps of white mist across the damp road while the tiny distant amber flame sparks brighter and flickers unevenly through the haze. Nam's head lifts slightly, mouth closed and breath held, fixing on the eerie glow.
+Slow smooth dolly in past Nam's shoulder down the mist-choked road toward the distant amber pinprick. A sudden cold gust whips dark bamboo stalks and sweeps ribbons of white fog across the damp asphalt while the tiny faraway amber glow flickers unevenly through the haze. Nam lifts his head slightly, mouth closed and breath held, fixing intently on the eerie light.
 ```
 
 **Video negative**
 ```
-morphing lamp into flashlight, warping tree trunks, extra people emerging, flickering global exposure, background smearing, temporal jitter
+oil lamp popping up in foreground, tea stall appearing, extra people emerging, flickering global exposure, background smearing, gloves appearing, temporal jitter
 ```
 
 **Thoại/lời dẫn:** Lời dẫn (char_nam): Gió bỗng rít qua tán đa cổ thụ, ngay dưới gốc cây le lói một ngọn đèn dầu.
 
 #### `sc_01_sh_06` (6s)
 
-*Nam lặng lẽ dắt chiếc xe chết máy tiến về phía chòi tre xập xệ nép dưới rễ đa; sương đêm cuộn đặc quanh cổ chân anh và từ đâu đó vọng lại một tiếng mõ gỗ trầm đục.*
+*Nam lặng lẽ dắt chiếc xe chết máy đi dọc lề đường ẩm ướt rợp bóng tre hướng về quầng sáng vàng mờ phía cuối màn sương; sương đêm cuộn đặc quanh cổ chân và từ xa vọng lại một tiếng mõ gỗ trầm đục.*
 
-Ảnh tham chiếu cần đính kèm: `char_nam`, `loc_misty_road_night`, `prop_old_motorbike`, `prop_oil_lamp`
+Ảnh tham chiếu cần đính kèm: `char_nam`, `loc_misty_road_night`, `prop_old_motorbike`
 
 **Image prompt**
 ```
-Low-angle wide shot trailing behind and slightly to the left of Nam (27-year-old Vietnamese man, dark navy nylon windbreaker, black fabric backpack, dark charcoal jeans, worn slate-gray running sneakers) walking slowly down the damp misty roadside pushing the stalled older matte-black and dull-silver motorbike toward the looming shadowy canopy of an ancient banyan tree ahead, thick pale white and cold midnight-blue fog swirling ankle-deep across dark asphalt and wild wet grass, the dim flickering amber glow of the vintage soot-stained ceramic oil lamp beckoning weakly inside deep shadows beneath hanging roots ahead, 35mm anamorphic lens with expansive negative darkness, cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture
+Low-angle wide shot trailing behind and slightly left of Nam (27-year-old Vietnamese man, matte-black open-face commuter helmet with no visor, dark navy nylon windbreaker, black fabric backpack, dark charcoal jeans, worn slate-gray running sneakers) walking slowly down the damp misty bamboo-lined roadside pushing the stalled older matte-black and dull-silver motorbike with bare hands gripping the handlebar and rear rail, thick pale white and cold midnight-blue fog swirling ankle-deep across wet dark asphalt and grass, heading into impenetrable darkness toward a faint blurred amber glow shimmering softly far down the shadowed bend ahead, 35mm anamorphic lens with expansive negative darkness, cinematic photorealistic Vietnamese folklore psychological horror, no gore, oppressive wet shadows, subtle 35mm film grain, natural skin texture
 ```
 
 **Image negative**
 ```
-character sheet, turnaround layout, split screen, multiple views, neutral gray studio background, bright headlights, streetlights, modern buildings, extra people, running pose, cheerful colors, text, subtitle, watermark, logo, blurry
+character sheet, turnaround layout, split screen, multiple views, neutral gray studio background, gloves, helmet visor, close-up banyan tree, tea stall walls, oversized oil lamp, bright headlights, streetlights, modern buildings, extra people, running pose, cheerful colors, text, subtitle, watermark, logo, blurry
 ```
 
 **Video prompt**
 ```
-Smooth slow forward tracking low behind Nam as he trudges cautiously forward pushing the heavy dead motorbike along the damp shoulder. Thick cold mist curls continuously around his sneakers and spoked wheels while the distant amber flame pulses faintly through hanging banyan shadows. His pace slows slightly toward the final beat before dissolving into the stall interior.
+Smooth slow forward tracking low behind Nam as he trudges cautiously forward pushing the heavy dead motorbike along the damp shoulder. Thick cold mist curls continuously around his sneakers and spoked wheels while the soft distant amber glow pulses weakly through the dark fog ahead. His pace slows slightly toward the final beat before dissolving into Scene 2.
 ```
 
 **Video negative**
 ```
-morphing legs, warping motorbike spokes, extra people appearing, flickering sky, background smearing, violent camera shake, temporal jitter
+morphing legs, warping motorbike spokes, gloves appearing, tea stall popping in early, extra people appearing, flickering sky, background smearing, violent camera shake, temporal jitter
 ```
 
 ### Cảnh `sc_02` — Quán trà đèn dầu dưới gốc đa
